@@ -413,20 +413,16 @@ class MetrasonGame(Game[MetrasonState, Action, int]):
         wall = self._wall_positions(hats)
         if not self._has_any_legal_slot(bricks, wall):
             prov = self._provisional_winner_from_bricks(bricks, total_bricks)
-            if prov == nxt:
-                return MetrasonState(
-                    base_width=self._w,
-                    bricks=bricks,
-                    hats=hats,
-                    to_move=nxt,
-                    terminal=True,
-                    winner=nxt,
-                    termination_reason="highest_row",
-                    total_bricks=total_bricks,
-                    last_action=last_action,
-                )
-            nxt_has_wall = any(h.owner == nxt and h.status == "wall" for h in hats)
-            if not nxt_has_wall:
+            nxt_can_reopen = prov != nxt and any(h.owner == nxt and h.status == "wall" for h in hats)
+            mover_can_reopen = prov != mover and any(h.owner == mover and h.status == "wall" for h in hats)
+
+            if nxt_can_reopen:
+                turn_player = nxt
+            elif mover_can_reopen:
+                # Fallback: if the next player cannot reopen (e.g. has no wall hats or is already leading),
+                # return the turn to the other player if they are trailing/tied and hold a wall hat.
+                turn_player = mover
+            else:
                 reason = "draw_highest_row" if prov is None else "highest_row"
                 return MetrasonState(
                     base_width=self._w,
@@ -439,6 +435,18 @@ class MetrasonGame(Game[MetrasonState, Action, int]):
                     total_bricks=total_bricks,
                     last_action=last_action,
                 )
+
+            return MetrasonState(
+                base_width=self._w,
+                bricks=bricks,
+                hats=hats,
+                to_move=turn_player,
+                terminal=False,
+                winner=None,
+                termination_reason=None,
+                total_bricks=total_bricks,
+                last_action=last_action,
+            )
 
         return MetrasonState(
             base_width=self._w,

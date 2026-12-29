@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **39**
+> Exported turns: **41**
 
 ---
 
@@ -496,5 +496,23 @@ Waiting on the browser visual check of the animated `How to play` modal and the 
 ## Turn 39 — User
 
 جای پی دی اف دیفالت بنویس دیفالت
+
+---
+
+## Turn 40 — Assistant (Aria)
+
+تغییر انجام شد و روی گیت‌هاب پوش شد (`3de60a6`):
+
+- `All 3 random (PDF default)` → **`All 3 random (default)`**
+- توضیح `Double free-hat win` هم ساده‌تر و کاربرپسندتر شد: **`Off by default (capture inside hat only)...`**
+- [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) هم به‌روز شد (۳۹ نوبت).
+
+تب `http://127.0.0.1:8765/` را رفرش کنی، بلافاصله نمایش داده می‌شود.
+
+---
+
+## Turn 41 — User
+
+تو حالتای پایانی یه حالت خاصی پیش میاد که مثلا فرض کن نارنجی دو تا کلاه داره و صورتی که بازی دستش میاد هیچ حالت حرکت کردنی نداره الان بازی تموم میشه چون نارنجی توانایی برداشتن کلاه نداره ولی میخوام حالتی باشه که  دوباره نوبت به صورتی برسه و بهش این حق رو بده که کلاهش رو برداره یا pass کنه شاید اگر انتخاب کنه بازی ادامه پیدا کنه در این حالت
 
 ---

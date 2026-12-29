@@ -55,8 +55,9 @@ When a new brick is placed at `(r, c)`:
      - Only Orange bricks → Orange wins provisionally.
      - Only Pink bricks → Pink wins provisionally.
      - Both Orange and Pink bricks → Draw provisionally.
-   - If `p` is already provisionally winning, the game terminates immediately with `p` winning.
-   - Else if `p` owns **no** hats on the wall, the game terminates immediately with the provisional result.
+   - If `p` is already provisionally winning, or owns no wall hats:
+     - **Endgame Reopen Fallback (proposed enhancement)**: Before terminating, check the *other* player (`opp = 1 - p`). If `opp` is **not** strictly winning (`provisional_winner != opp`) and still holds at least one hat on the wall, hand the turn back to `opp` so they may choose **`PICKUP_HAT`** (reopening the wall to keep playing) or **`PASS`** (accepting the current outcome).
+     - Otherwise, the game terminates immediately with the provisional result.
    - Else `p` may choose either **`PICKUP_HAT`** (removing a wall hat to reopen brick placement and continue the game) or **`PASS`** (accepting the current outcome and ending the game).
 
 ---

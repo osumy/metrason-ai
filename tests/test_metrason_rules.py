@@ -189,6 +189,57 @@ def test_endgame_pass_and_unblock_rule() -> None:
     assert (1, 1) in game.legal_brick_slots(continued)
 
 
+def test_endgame_returns_turn_to_trailing_player_with_wall_hat() -> None:
+    """If nxt cannot reopen (no wall hats or leading), turn returns to mover if they are trailing and hold a wall hat."""
+    cfg = GameConfig(name="t", base_width=3, num_hats=3, first_player=1)
+    game = MetrasonGame(cfg)
+    # Pink (1) holds 1 wall hat on (0, 2) and is trailing (Orange owns sole brick on row 1? Wait: place bricks so Orange leads!)
+    # Row 0: (0,0)=O(0), (0,1)=P(1), (0,2)=O(0); Pink puts (1,0)=P(1)? No, Orange needs to lead so Pink is trailing.
+    # Let Pink place the final brick on (0, 2) — Wait, (1, 0) needs (0,0) and (0,1) without hats.
+    # Put Orange on (1,0)=0, and leave (0,2) empty; Pink plays (0,2) with her wall hat already on (0,1)?
+    # Even simpler: place Pink wall hat on (0, 0) blocking (1,0), Orange has 2 hats in reserve (cannot pick up),
+    # Pink places (0, 2) -> no legal brick slot remains!
+    hats = (
+        Hat(hat_id=0, status="wall", owner=1, row=0, col=0),
+        Hat(hat_id=1, status="reserve", owner=0),
+        Hat(hat_id=2, status="reserve", owner=0),
+    )
+    bricks = {(0, 0): 1, (0, 1): 0}
+    state = _make_state(3, bricks=bricks, hats=hats, to_move=1)
+    # Pink places brick at (0, 2) -> (0,0) has Pink wall hat, (0,1) is Orange, (0,2) is Pink.
+    # Legal brick slots after (0,2): (1,1) is STILL legal! So put Orange's brick on (0,2) AND wait:
+    # Let's construct a state where placing (0,2) leaves ZERO legal slots:
+    # W=3: (0,0)=O, (0,1)=P(wall hat), (0,2)=empty. Placing (0,2) blocks (1,0) & (1,1) via (0,1) wall hat!
+    # Provisional winner on row 0: O on (0,0) and P on (0,1),(0,2) -> DRAW (prov=None)!
+    # Orange (nxt) has 0 wall hats (2 in reserve). Pink (mover) has 1 wall hat on (0,1) and is NOT winning (draw)!
+    hats2 = (
+        Hat(hat_id=0, status="wall", owner=1, row=0, col=1),
+        Hat(hat_id=1, status="reserve", owner=0),
+        Hat(hat_id=2, status="reserve", owner=0),
+    )
+    bricks2 = {(0, 0): 0, (0, 1): 1}
+    state2 = _make_state(3, bricks=bricks2, hats=hats2, to_move=1)
+    after = game.result(state2, Action.place(0, 2))
+    assert after.terminal is False
+    assert after.to_move == 1  # Turn returned to Pink!
+    acts = game.actions(after)
+    assert Action.pickup(0, 1) in acts
+    assert Action.pass_turn() in acts
+
+    # If Pink lifts the hat, the board reopens and play resumes with Orange!
+    reopened = game.result(after, Action.pickup(0, 1))
+    assert reopened.terminal is False
+    assert reopened.to_move == 0
+    assert (1, 0) in game.legal_brick_slots(reopened)
+    assert (1, 1) in game.legal_brick_slots(reopened)
+
+    # If Pink passes instead, the match ends in a draw (pass_draw).
+    ended = game.result(after, Action.pass_turn())
+    assert ended.terminal is True
+    assert ended.winner is None
+    assert ended.termination_reason == "pass_draw"
+
+
 def test_symmetric_initial_hat_placements() -> None:
     for preset_name in ("proposed_17", "proposed_17_tiered", "proposed_18", "proposed_19", "proposed_20"):
         cfg = CONFIG_PRESETS[preset_name]

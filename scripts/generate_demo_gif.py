@@ -25,7 +25,7 @@ from metrason.games.metrason import CONFIG_PRESETS, MetrasonGame, episode_to_rep
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Metrason animated demo GIF")
-    parser.add_argument("--preset", default="proposed_17")
+    parser.add_argument("--preset", default="original_15")
     parser.add_argument("--depth", type=int, default=2)
     parser.add_argument("--output-gif", default=str(ROOT / "assets" / "demo.gif"))
     parser.add_argument("--output-replay", default=str(ROOT / "results" / "sample_game_replay.json"))
@@ -45,10 +45,10 @@ def main() -> None:
     players = list(game.players())
     p0, p1 = players[0], players[1]
 
-    # Sample a few seeds and pick the most visually rich game (longest / most hat action)
+    # Sample a few seeds and pick a lively game with hat captures / pickups and clean visual pacing
     best_ep = None
     best_score = -1.0
-    for seed in (7, 19, 42, 77):
+    for seed in (7, 19, 42, 77, 101):
         ab = AlphaBetaAgent(
             max_depth=args.depth,
             eval_fn=eval_fn,
@@ -56,9 +56,11 @@ def main() -> None:
             name=f"AlphaBeta-{eval_label}(d={args.depth})",
         )
         greedy = MetrasonGreedyAgent(strategy="balanced", epsilon=0.10, seed=seed, name="Greedy")
-        ep = env.run_episode({p0: ab, p1: greedy})
-        hat_actions = sum(1 for s in ep.steps if "HAT" in str(s.action).upper())
-        score = ep.num_plies + 3.0 * hat_actions
+        ep = env.run_episode({p0: ab, p1: greedy}, initial_state=game.initial_state(seed=seed))
+        hat_actions = sum(1 for s in ep.steps if "HAT" in str(s.action).upper() or str(s.action).startswith(("P(", "H(")))
+        # Prefer exciting games around 25-65 plies with hat action
+        length_bonus = max(0.0, 65.0 - abs(ep.num_plies - 42))
+        score = length_bonus + 8.0 * hat_actions
         if score > best_score:
             best_score = score
             best_ep = ep

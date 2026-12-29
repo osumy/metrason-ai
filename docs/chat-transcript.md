@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **52**
+> Exported turns: **57**
 
 ---
 
@@ -739,5 +739,83 @@ $$h(s, p) = 0.99 \cdot \tanh\!\left(0.75 \sum_{i=1}^{20} w_i \cdot \phi_i(s, p)\
 
 او خب من میخوام دوباره تحویل بدم پروژه رو بیزحمت دوباره فایل زیپ بساز و متن داکیومنت دقیق کارایی که واسه هیوریستیک کردیم چه ویژگی ها بعد بگیم که رگرشن زدیم بعد اینکه داخل این فایل یه عکسی میبینم لود نمیشه یه چکی بزن اونو
 به طور کلی چک کن همه چیز رو توضیح داده باشیم
+
+---
+
+## Turn 53 — Assistant (Aria)
+
+همه چیز بررسی، تکمیل، روی گیت‌هاب پوش (`5011296`) و در فایل زیپ جدید بسته‌بندی شد:
+
+### ۱. درباره عکسی که لود نمی‌شد (`eval_model_comparison.png`)
+فایل [eval_model_comparison.png](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/assets/eval_model_comparison.png) **کاملاً سالم است** (`PNG 2053×775`، همراه با ۴ تصویر دیگر در `assets/` بررسی شد: `benchmark_winrates.png`، `board_size_analysis.png`، `pruning_efficiency.png` و `demo.gif`).  
+دلیل نمایش آیکون شکسته در پیش‌نمایش محلی این است که برخی پیش‌نمایشگرهای Markdown داخل IDE/ویرایشگر، مسیرهای نسبی دارای `../` (خارج از پوشه `docs/`) را به‌دلیل محدودیت امنیتی مسدود می‌کنند. همین لینک (`../assets/eval_model_comparison.png`) **روی گیت‌هاب و بعد از استخراج زیپ بدون مشکل نمایش داده می‌شود**.
+
+### ۲. مستندات هیوریستیک و رگرسیون که اضافه شد ([ml-eval-design.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/ml-eval-design.md))
+- فرمول دقیق هیوریستیک دست‌ساز: `h(s, p) = 0.99 · tanh(0.75 · Σ wᵢ φᵢ(s, p))` (و مقدار دقیق `±1 / 0` روی حالات پایانی)
+- **جدول مقایسه‌ای کامل هر ۲۰ ویژگی** در کنار هم: تعریف، **وزن دستی (`HEURISTIC_WEIGHTS`)**، **وزن یادگرفته‌شده `OLS Linear`** و **وزن یادگرفته‌شده `Ridge (α=1000)`** + عرض از مبدأ (`-0.02751`)
+- توضیح علمی اینکه چرا سه ویژگی `is_to_move`، `double_threat_immediate_opp` و `margin_hat_threat_opp` در رگرسیون وزن `0.00000` گرفتند (به‌دلیل نمونه‌برداری از دید بازیکنِ دارای نوبت)
+- شرح کامل تابع مرتب‌سازی حرکت `metrason_move_order` و اولویت‌بندی آن (`+50 / +30 / +20 / +3 / row / center / -5 / -100`)
+
+### ۳. فایل‌های آماده تحویل مجدد
+- 📦 **فایل زیپ بازسازی‌شده:** [metrason-ai.zip](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai.zip) (`64 فایل`، `741.2 KB` — تمیز بدون `.git` و `__pycache__`)
+- 💬 **چت به‌روزرسانی‌شده:** [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) (**۵۲ نوبت واقعی**)
+- 🔗 **مخزن گیت‌هاب:** https://github.com/osumy/metrason-ai (آخرین کامیت `5011296`)
+
+*(کافیست `metrason-ai.zip` جدید را جایگزین قبلی کنی — همان متن تحویل قبلی همچنان کاملاً دقیق است!)*
+
+---
+
+## Turn 54 — User
+
+خب یه متن توضیحات هم میدی بذارم رو سایت
+
+---
+
+## Turn 55 — Assistant (Aria)
+
+```text
+با سلام و احترام،
+فایل کامل پروژه بازی متراسن (Metrason AI) به صورت فشرده (metrason-ai.zip) پیوست شده و همچنین در مخزن عمومی گیت‌هاب زیر در دسترس است:
+https://github.com/osumy/metrason-ai
+
+اجرای سریع بازی (فقط Python 3.10+، بدون نیاز به نصب پکیج اضافی):
+پس از استخراج فایل زیپ، داخل پوشه metrason-ai دستور زیر را اجرا کنید:
+python -m scripts.demo --mode web --port 8000
+و سپس آدرس http://127.0.0.1:8000 را در مرورگر باز کنید.
+
+در حالت پیش‌فرض، بازی با قواعد استاندارد PDF (قاعده ۱۵، ۳ کلاه تصادفی، شروع‌کننده تصادفی و حریف Alpha-Beta با مدل Ridge ML) اجرا می‌شود و در همان شروع بازی یک راهنمای شماتیک ۴مرحله‌ای نمایش داده می‌شود. از بخش Settings امکان تغییر حالت بازی (Play vs AI / دو نفره / AI vs AI)، رنگ بازیکن، نوع مدل هوش مصنوعی و عمق جستجو، عرض زمین (۷ تا ۲۲)، نحوه قرارگیری کلاه‌ها، شروع‌کننده و قاعده اختیاری برد دو کلاه آزاد همزمان وجود دارد.
+
+راهنمای مستندات داخل فایل زیپ (پوشه metrason-ai/):
+- معرفی کلی، گیف دمو و نقشه مخزن:                                          README.md
+- شرح مسئله (نسخه اصلی و پیشنهادی)، تحلیل زوج/فرد و اثبات پایان‌پذیری:     docs/problem-statement.md
+- معماری و نمودار جداسازی کلاس‌های انتزاعی (Env / Game / Agent / Search):   docs/architecture.md
+- طراحی ویژگی‌ها، هیوریستیک دست‌ساز، مرتب‌سازی حرکت و آموزش رگرسیون (OLS/Ridge/MLP) همراه با جدول مقایسه وزن‌های دستی و یادگرفته‌شده:  docs/ml-eval-design.md
+- گزارش اجرا، مقایسه هرس آلفا-بتا، تحلیل واریانت‌ها و نتایج تورنمنت:        docs/performance-report.md
+- راهنمای نصب و اجرای تک‌خطی (وب، ترمینال، دونفره، تست، آموزش و بنچمارک):   docs/run-guide.md
+- متن کامل گفتگو با هوش مصنوعی:                                              docs/chat-transcript.md
+
+ساختار کدهای منبع داخل فایل زیپ (پوشه metrason-ai/):
+- محیط و رابط‌های انتزاعی (Env / Game / Agent):   metrason/core/
+- الگوریتم‌های جستجوی Minimax و Alpha-Beta:       metrason/search/
+- قواعد بازی متراسن و استخراج ۲۰ ویژگی:           metrason/games/metrason/
+- کنشگرها (Alpha-Beta، Random، Greedy، Human):    metrason/agents/
+- تولید داده خودبازی، آموزش مدل‌ها و بنچمارک/گیف: metrason/ml/ و metrason/eval/
+- رابط وب تعاملی و اسکریپت‌های اجرا:              metrason/web/ و scripts/
+- مدل‌های آموزش‌دیده (JSON) و خروجی بنچمارک‌ها:   models/ و results/
+- نمودارها و گیف دمو:                             assets/
+- آزمون‌های خودکار (۲۸ تست موفق):                  tests/
+```
+
+---
+
+## Turn 56 — User
+
+گیف دمو رو با توجه به جدیدترین ورژن پروژه داخل گیت هاب به روز میکنی پروژه رو تحویل دادم خسته نباشی دستت ددر نکنه همه چی عالی
+
+---
+
+## Turn 57 — Assistant (Aria)
+
+Regenerating `assets/demo.gif` on the latest `W=15` default rules with the rest-hat pedestals (`Orange rest` / `Pink rest`) and folded-newspaper mason's caps. I'll verify the frames and push to GitHub as soon as it finishes.
 
 ---

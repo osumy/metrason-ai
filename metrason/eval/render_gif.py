@@ -401,12 +401,29 @@ def _render_frame(
             cx = origin_x + r * (brick_w / 2.0) + (board_w - r) * brick_w + max(22.0, brick_w * 0.65)
         _draw_origami_hat(draw, cx, y_mid, hat_sz * 1.05, owner=None, free=True)
 
+    # Draw meadow reserve (rest) pedestals for Orange (left) & Pink (right)
+    res_o, res_p = info["reserve_hats"][0], info["reserve_hats"][1]
+    shelf_w, shelf_h = 122, 8
+    shelf_y = base_y + 24
+    for sx, label, owner, cnt, border_col in (
+        (36, "Orange rest", 0, res_o, COLOR_ORANGE),
+        (W - 36 - shelf_w, "Pink rest", 1, res_p, COLOR_PINK),
+    ):
+        draw.rounded_rectangle([sx, shelf_y, sx + shelf_w, shelf_y + shelf_h], radius=3, fill=COLOR_CARD_BG, outline=border_col, width=1)
+        lbl = f"{label} ({cnt})" if cnt > 0 else label
+        draw.text((sx + shelf_w / 2, shelf_y + shelf_h + 10), lbl, fill=(247, 243, 234), font=fonts["reg_xs"], anchor="mm")
+        if cnt > 0:
+            spacing = min(30.0, (shelf_w - 20.0) / max(1, cnt))
+            start_x = sx + shelf_w / 2.0 - ((cnt - 1) * spacing) / 2.0
+            for i in range(cnt):
+                _draw_origami_hat(draw, start_x + i * spacing, shelf_y - 6, 12.5, owner=owner, free=False)
+
     # Victory banner on final frame
     if banner_text:
         bw, bh = 520, 68
         bx0, by0 = (W - bw) // 2, H // 2 - bh // 2 - 18
-        draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + bh], radius=14, fill=(15, 23, 42), outline=(250, 204, 21), width=3)
-        draw.text((W // 2, by0 + bh // 2), banner_text, fill=(255, 255, 255), font=fonts["bold_lg"], anchor="mm")
+        draw.rounded_rectangle([bx0, by0, bx0 + bw, by0 + bh], radius=14, fill=(36, 48, 43), outline=(232, 180, 74), width=3)
+        draw.text((W // 2, by0 + bh // 2), banner_text, fill=(247, 243, 234), font=fonts["bold_lg"], anchor="mm")
 
     return frame
 

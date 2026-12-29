@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **60**
+> Exported turns: **63**
 
 ---
 
@@ -843,5 +843,32 @@ Regenerating `assets/demo.gif` on the latest `W=15` default rules with the rest-
 ## Turn 60 — Assistant (Aria)
 
 Recording live midgame frames directly from the actual sunlit HTML5 Canvas web UI via headless Chrome so I can build a real-gameplay `assets/demo.gif`. I'll inspect the frames and stitch the GIF as soon as recording completes.
+
+---
+
+## Turn 61 — Assistant (Aria)
+
+Those real browser frames look *awesome* (real terracotta & rose-clay bricks, real drop-in dust puff, real sunlit sky, floating folded-newspaper hats, and `Orange rest` / `Pink rest` pedestals!). Stitching all 50 frames into `assets/demo.gif`, pushing to GitHub, and refreshing `metrason-ai.zip` now.
+
+---
+
+## Turn 62 — Assistant (Aria)
+
+کاملاً حق داشتی — این یکی **یک دنیای دیگه** است! 😍
+
+مستقیم از روی **فرانت واقعی HTML5 Canvas** با Chrome headless از **وسط بازی** فیلم‌برداری کردیم و روی گیت‌هاب پوش شد (`7d708b3`):
+
+- **گیف واقعی ([demo.gif](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/assets/demo.gif)):** `50` فریم روان (`880×535`، `1.5 MB`) — دقیقاً با همان آسمان آفتابی، ابرهای متحرک، آجرهای سفالی نارنجی و صورتی، انیمیشن ریزش آجر و **گردوغبار واقعی**، کلاه‌های کاغذی تاشده در ارتفاع‌های مختلف (با کلاه نارنجی نشسته روی دیوار)، سکوهای `Orange rest` / `Pink rest` و نوار بالای واقعی (`Sound on` / `How to play` / `Settings`).
+- **مخزن گیت‌هاب:** https://github.com/osumy/metrason-ai (آخرین کامیت `7d708b3` — همین الان داخل `README.md` نمایش داده می‌شود!)
+- **فایل زیپ هم به‌روز شد:** [metrason-ai.zip](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai.zip) (`64 فایل`، `2.0 MB`)
+- **چت کامل:** [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) (**۶۰ نوبت واقعی**)
+
+همه‌چیز آماده و درجه‌یکه — موفق باشی!
+
+---
+
+## Turn 63 — User
+
+امم خوبه ولی یکم رنگ ها خراب شدن این رو کاریش نمیتونیم بکنیم یا مجدودیت گیف هست و هیچ جوره کاریش نمیشه کرد
 
 ---

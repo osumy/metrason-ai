@@ -97,38 +97,72 @@ def _draw_origami_hat(
     owner: Optional[int],
     free: bool = False,
 ) -> None:
-    """Draw an origami-style folded paper hat badge."""
-    pts = [
-        (cx - size * 0.68, cy + size * 0.28),
-        (cx, cy - size * 0.52),
-        (cx + size * 0.68, cy + size * 0.28),
-    ]
+    """Draw a classic folded-newspaper mason's paper hat with ruled ribs and flared brim."""
+    w_half = size * 0.96
+    crown_w = size * 0.64
+    peak_h = size * 0.66
+    cuff_top = cy + size * 0.04
+    cuff_bot = cy + size * 0.34
+    v_lift = size * 0.09
+
     if free or owner is None:
-        draw.polygon(pts, fill=COLOR_FREE_HAT_FILL, outline=COLOR_FREE_HAT)
-        # Subtle fold ridge
-        draw.line([(cx, cy - size * 0.52), (cx, cy + size * 0.28)], fill=COLOR_FREE_HAT, width=1)
-        # Brim highlight
-        draw.rectangle(
-            [cx - size * 0.72, cy + size * 0.20, cx + size * 0.72, cy + size * 0.34],
-            fill=(191, 219, 254),
-            outline=COLOR_FREE_HAT,
-            width=1,
-        )
+        fill_l = (250, 248, 241)
+        fill_r = (224, 222, 214)
+        cuff_l = (242, 239, 230)
+        cuff_r = (212, 211, 204)
+        outline = (75, 85, 90)
+        fiber = (150, 158, 162)
+    elif owner == 0:
+        fill_l = (248, 173, 120)
+        fill_r = (217, 101, 47)
+        cuff_l = (239, 139, 79)
+        cuff_r = (194, 82, 30)
+        outline = (94, 34, 8)
+        fiber = (166, 68, 22)
     else:
-        fill = COLOR_ORANGE if owner == 0 else COLOR_PINK
-        dark = COLOR_ORANGE_DARK if owner == 0 else COLOR_PINK_DARK
-        light = COLOR_ORANGE_LIGHT if owner == 0 else COLOR_PINK_LIGHT
-        draw.polygon(pts, fill=fill, outline=dark)
-        draw.polygon(
-            [(cx, cy - size * 0.52), (cx + size * 0.68, cy + size * 0.28), (cx, cy + size * 0.28)],
-            fill=light,
-            outline=dark,
-        )
-        draw.rectangle(
-            [cx - size * 0.72, cy + size * 0.20, cx + size * 0.72, cy + size * 0.34],
-            fill=dark,
-            outline=dark,
-        )
+        fill_l = (240, 153, 187)
+        fill_r = (194, 77, 120)
+        cuff_l = (229, 122, 164)
+        cuff_r = (176, 62, 104)
+        outline = (79, 21, 42)
+        fiber = (146, 46, 82)
+
+    # Crown panels (sunlit left, shaded right)
+    draw.polygon([(cx - crown_w, cuff_top), (cx, cy - peak_h), (cx, cuff_top - v_lift)], fill=fill_l, outline=outline)
+    draw.polygon([(cx, cy - peak_h), (cx + crown_w, cuff_top), (cx, cuff_top - v_lift)], fill=fill_r, outline=outline)
+
+    # Subtle vertical paper fold ribs on the crown
+    for frac in (-0.65, -0.35, 0.35, 0.65):
+        rx = cx + crown_w * frac
+        top_y = (cy - peak_h) + abs(frac) * (cuff_top - (cy - peak_h))
+        draw.line([(rx, top_y + 1), (rx, cuff_top - 1)], fill=fiber, width=1)
+
+    # Flared folded brim cuff (left & right wings)
+    draw.polygon(
+        [
+            (cx - w_half, cuff_top),
+            (cx, cuff_top - v_lift),
+            (cx, cuff_bot - v_lift * 0.5),
+            (cx - w_half * 0.96, cuff_bot),
+        ],
+        fill=cuff_l,
+        outline=outline,
+    )
+    draw.polygon(
+        [
+            (cx, cuff_top - v_lift),
+            (cx + w_half, cuff_top),
+            (cx + w_half * 0.96, cuff_bot),
+            (cx, cuff_bot - v_lift * 0.5),
+        ],
+        fill=cuff_r,
+        outline=outline,
+    )
+    # Horizontal ruled line on cuff
+    mid_y = (cuff_top + cuff_bot) * 0.5 - v_lift * 0.35
+    draw.line([(cx - w_half * 0.92, mid_y), (cx + w_half * 0.92, mid_y)], fill=fiber, width=1)
+    # Center vertical crease
+    draw.line([(cx, cy - peak_h), (cx, cuff_bot - v_lift * 0.5)], fill=outline, width=1)
 
 
 def _extract_board_info(state_dict: Dict[str, Any]) -> Dict[str, Any]:

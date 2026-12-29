@@ -65,7 +65,13 @@ class MetrasonGame(Game[MetrasonState, Action, int]):
         setup = self.config.hat_setup
 
         if setup == "symmetric_center_race":
-            r_t = self.config.default_target_row()
+            if self.config.target_row is not None:
+                r_t = self.config.target_row
+            else:
+                lo = max(2, w // 6)
+                hi = min(w - 3, max(lo, w // 2))
+                candidates = [r for r in range(lo, hi + 1) if (w - r) % 2 == 1]
+                r_t = rng.choice(candidates) if candidates else self.config.default_target_row()
             c_mid = (w - r_t) // 2
             hats: list[Hat] = []
             if n == 1:
@@ -85,13 +91,20 @@ class MetrasonGame(Game[MetrasonState, Action, int]):
             return tuple(hats)
 
         if setup == "symmetric_tiered":
-            r_low = max(1, min(w - 2, w // 5))
-            r_high = min(w - 2, max(r_low + 2, w // 2))
-            if (w - r_high) % 2 == 0:
-                if r_high + 1 <= w - 2:
+            if self.config.target_row is not None:
+                r_low = max(1, min(w - 4, self.config.target_row))
+            else:
+                low_candidates = list(range(max(1, w // 8), max(2, min(w - 4, w // 3)) + 1))
+                r_low = rng.choice(low_candidates)
+            high_candidates = [
+                r for r in range(r_low + 2, min(w - 2, max(r_low + 2, (3 * w) // 5)) + 1) if (w - r) % 2 == 1
+            ]
+            if high_candidates:
+                r_high = rng.choice(high_candidates)
+            else:
+                r_high = min(w - 2, max(r_low + 2, w // 2))
+                if (w - r_high) % 2 == 0 and r_high + 1 <= w - 2:
                     r_high += 1
-                elif r_high - 1 > r_low:
-                    r_high -= 1
             c_mid_high = (w - r_high) // 2
             hats = []
             if n == 1:

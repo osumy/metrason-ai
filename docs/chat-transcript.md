@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **12**
+> Exported turns: **20**
 
 ---
 
@@ -132,5 +132,103 @@ I've applied all fixes from both critic reviews and our visual inspection:
 - **Web server & UI (`server.py`, `index.html`)**: Resolved model paths from repo root, added `_is_human_turn()` guard in `apply_human_move()`, wired `/api/presets` loading, added narrow-mobile wrapping, removed unused `bob`, and noted the gold double-hat line in Quick rules.
 
 Re-running training → benchmarks → GIF → pytest now.
+
+---
+
+## Turn 13 — Assistant (Aria)
+
+The documentation suite is complete — [ml-eval-design.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/ml-eval-design.md), [performance-report.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/performance-report.md), [README.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/README.md), and [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) (12 exported turns). Both charts and the redesigned `demo.gif` (`ORANGE WINS! (Double Free Hat)`) checked out cleanly with zero overlap. I've started the local web UI on port `8765` and sent a browser verifier to visually inspect our handcrafted sunlit clay-and-origami board before I commit and publish to GitHub.
+
+---
+
+## Turn 14 — Assistant (Aria)
+
+Committed all changes as 8 atomic Conventional Commits and started publishing `osumy/metrason-ai` (public) with its description and topic tags. Waiting for the push and metadata update to finish.
+
+---
+
+## Turn 15 — Assistant (Aria)
+
+پروژه بازی **متراسن (Metrason AI)** به‌طور کامل به زبان انگلیسی طراحی، پیاده‌سازی، نقد و اصلاح، تست و روی گیت‌هاب منتشر شد:
+
+🔗 **مخزن عمومی گیت‌هاب:** https://github.com/osumy/metrason-ai  
+📂 **مسیر محلی پروژه:** [metrason-ai](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai)  
+🏷️ **توضیحات و تگ‌ها:** Description و ۱۲ تگ مرتبط (`artificial-intelligence`, `alpha-beta-pruning`, `minimax`, `adversarial-search`, `game-ai`, `python`, `machine-learning`, `linear-regression`, `aima`, `board-game`, `self-play`, `metrason`) کنار صفحه ریپو تنظیم شده‌اند.
+
+### کارهای انجام‌شده و مواد تحویل‌دادنی
+1. **معماری انتزاعی و وفادار به راسل و نورویگ (AIMA):**
+   - کلاس‌های کاملاً مستقل از بازی در [metrason/core](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/core) (`Game`, `TurnBasedEnv`, `Agent`)
+   - پیاده‌سازی دقیق شبه‌کد `minimax_search` و `alpha_beta_search` در [metrason/search](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/search) بدون حتی یک خط کد خاصِ متراسن (با تست خودکار AST + حل کامل `TicTacToeGame`)
+2. **موتور کامل قواعد متراسن و نسخه پیشنهادی (`proposed_17`):**
+   - پشتیبانی از همه پریست‌ها (`original_15`, `prototype_13`, `proposed_17`, `proposed_17_tiered`, `proposed_18`, `proposed_19`, `proposed_20`)
+   - قاعده هرم `W=17` (۱۳×? نه! `T(17)=153` فرد؛ همراه با تصحیح دقیق فرمول زوج/فرد در مستندات) + ۳ کلاه آزاد با چیدمان **متقارن center-race روی ردیف ۴**
+   - پیاده‌سازی دقیق مسدودسازی کلاه، عدم امکان تکیه‌گاه شدن آجرِ دارای کلاه، منع برد دوکلاهه با کلاه ذخیره‌شده (`PLACE_WITH_HAT`)، قاعده پایان بازی `PICKUP_HAT` / `PASS` و اثبات ریاضی پایان‌پذیری و نبودِ دور در گراف بازی
+   - تحلیل و آزمایش برد **دو کلاه آزاد همزمان (`double_free_hat`)**: نشان دادیم برابر حریف‌های حریصانه ۲۳/۲۴ بازی را سریع می‌بندد، اما برابر دو عامل آلفا-بتا هر دو طرف بمب را خنثی کرده و بازی به نبرد عمیق ۱۱۶ حرکتی می‌رسد
+3. **تابع ارزیابی یادگیری ماشین (`Eval`):**
+   - تولید ۴۵٬۶۵۰ نمونه از ۱٬۶۰۰ بازی self-play با تقسیم‌بندی بدون نشت (`GroupShuffleSplit` بر اساس `game_id`) و ۲۰ ویژگی آنتی‌متقارن
+   - مقایسه مدل‌های `Heuristic (exact)`، `OLS Linear`، `Ridge (α=1000)` و `MLP (32,16)` و خروجی **خالص JSON** در [models](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/models) (مطابقت با `scikit-learn` تا خطای `1.11e-15`)
+   - در تورنمنت متعادل از نظر رنگ (`proposed_17`)، هر سه مدل `AB-Linear`، `AB-Ridge` و `AB-MLP` برابر `Greedy` با نتیجه **16–0–0 (۱۰۰٪)** برنده شدند و `AB+MoveOrder` در عمق ۳، **۳.۳۱ برابر گره کمتر** و **۷.۹ برابر سریع‌تر** جستجو کرد
+4. **فرانت‌اند طبیعی، دست‌ساز و خلاقانه + دموی CLI و GIF:**
+   - رابط وب [index.html](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/web/static/index.html) با تم آسمان روز، تپه‌های مریم‌گلی، آجرهای سفالی نارنجی و صورتی با بافت ریز، کلاه‌های کاغذی اوریگامی، خط راهنمای طلایی دوکلاهه، انیمیشن ریزش و گردوغبار، صدای ملایم Web Audio و کشوی تنظیمات/تله‌متری جستجو — بدون هیچ تم تاریک یا ظاهر قالبی AI (به‌صورت زنده در مرورگر بررسی و تأیید شد)
+   - گیف دمو در [demo.gif](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/assets/demo.gif) (`ORANGE WINS! (Double Free Hat)`) جاسازی‌شده در [README.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/README.md)
+5. **مستندات کامل تحویلی:**
+   - [problem-statement.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/problem-statement.md) — شرح مسئله اصلی و پیشنهادی، تحلیل سایز هرم و اثبات پایان‌پذیری
+   - [architecture.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/architecture.md) — نمودار معماری و تضمین‌های جداسازی
+   - [ml-eval-design.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/ml-eval-design.md) — طراحی مدل یادگیری ماشین، تفسیر وزن‌ها و تحلیل distribution shift
+   - [performance-report.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/performance-report.md) — گزارش عددی و نمودارهای ارزیابی
+   - [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) — خروجی واقعی چت‌های پروژه (۱۲ نوبت)
+
+### نظارت و بازبینی با ایجنت‌های نقاد
+دو ایجنت نقاد مستقل (`Rules & Algorithm Critic` و `Engineering & UX Critic`) تمام پروژه را بررسی کردند و همه ایرادات یافت‌شده اصلاح شدند (از جمله: تطبیق دقیق `HEURISTIC_WEIGHTS` در baseline یادگیری ماشین، اصلاح نمایش برنده/لیبل حرکت در `render_gif.py`، شرطی کردن امتیاز `double_free_hat` در `move_order`، حل نسبی مسیر مدل و کنترل نوبت انسان در `server.py`، اتصال `/api/presets` و واکنش‌گرایی موبایل در `index.html` و رفع تداخل برچسب نمودارها).
+
+### نتیجه تست و اجرای سریع
+- **تست‌ها:** `python -m pytest -q` → **۲۷ از ۲۷ موفق**
+- **کامیت‌ها:** ۸ کامیت اتمیک Conventional Commit روی شاخه `main`
+- **اجرای دموی وب:**
+  ```bash
+  python -m scripts.demo --mode web --port 8000
+  ```
+- **اجرای دموی ترمینال (انسان در برابر آلفا-بتا):**
+  ```bash
+  python -m scripts.demo --mode cli-human --preset proposed_17 --depth 2
+  ```
+
+---
+
+## Turn 16 — User
+
+چرا جای کلاه ها ثابته فک کنم یه رندمایزی بینشون بود بازی دمو رو هم بررسی بکم
+یکم رو ظاهر کلاه ها کار کن یکم زشتن کلاهامون کمتر واقعی هستن ولی در کل فرانتش خوشگله این دکمه صدا ان و اف رو میزنم چرا چیزی نمیشه
+
+---
+
+## Turn 17 — Assistant (Aria)
+
+Checking the original demo game (`play.tyact.com/Metrason/v1/102`) right now to inspect how its hats look and randomize across reloads. Once it reports back, I'll update:
+1. **Symmetric randomized hat positions** per new match (so every game feels fresh while staying fair & balanced — instead of fixing row 4 every time).
+2. **Realistic folded paper hats** with layered overlapping brims, hollow crown depth, soft paper shading gradients, natural crease lines, gentle floating tilt, and proper brick seating shadow.
+3. **Sound on/off button** fix (`audioCtx.resume()` on user gesture, subtle visual muted state + speaker icon, and a soft confirmation tone when toggled on).
+
+---
+
+## Turn 18 — User
+
+اینجوریه که هر بار رفرش میکنی اول کلاها وسط صفحه پایین بعد هر کدوم به یه وری میرن تا یه حدی بالا و به چپ یا راست میرن حالا اینکه قانونش چی هست و چی باشه رو نمیدونم ولی هرچی تعیین کردیم حتما تو مستندات بیار
+
+---
+
+## Turn 19 — Assistant (Aria)
+
+Waiting for the live browser check of the updated folded-newspaper hats, randomized symmetric openings, and sound toggle on `http://127.0.0.1:8765/`.
+
+---
+
+## Turn 20 — Assistant (Aria)
+
+Good catch on the live visual check — it caught two things right away:
+1. A local `ly - peakH` coordinate typo stretched the new hats vertically inside the canvas transform (fixed to `-peakH`).
+2. An old server process (`PID 15028`) was still listening on port `8765`, serving pre-fix fixed `row=4` responses (killed and restarted fresh).
+
+The live API now confirms randomized symmetric openings across seeds: `[(2, 7), (2, 7), (4, 6), (6, 5), (6, 5), (8, 4)]`, and the Sound on/off toggle passed cleanly. Waiting on one final browser screenshot of the settled folded-newspaper hats before pushing the update to GitHub.
 
 ---

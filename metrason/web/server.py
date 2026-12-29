@@ -154,7 +154,7 @@ class _SessionState:
             self.seed = int(payload.get("seed", 42))
 
             self.game = MetrasonGame(CONFIG_PRESETS[self.preset])
-            self.state = self.game.initial_state()
+            self.state = self.game.initial_state(seed=self.seed)
             self.ply = 0
             self.move_log = []
             self.last_ai_stats = None

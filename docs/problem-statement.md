@@ -89,17 +89,22 @@ Following the lecture analysis, we keep **exactly 3 free hats**:
 - **4+ hats** dilutes each hat's tactical significance, making the all-hats victory virtually unreachable and cluttering the pyramid.
 - **3 hats** forces a compelling tension: neither player can casually concede two hats, and the odd count guarantees one player eventually holds a structural majority if all hats are captured.
 
-### 2.3 Symmetric, Challenging Initial Hat Placement
-Random initial placement (PDF §2) can unfairly spawn a free hat on row `0` (instant free capture on Turn 1) or heavily favor one side. To produce fair, symmetric, strategically rich openings with 3 hats:
+### 2.3 Randomized Yet Symmetric Initial Hat Placement
+In the original Construct demo (`play.tyact.com/Metrason/v1/102`), every reload starts all 3 paper hats clustered together near the bottom center and scatters them outward to arbitrary sky or margin coordinates. While lively, unrestricted randomness can unfairly spawn a free hat on row `0` (instant Turn-1 capture) or heavily skew one side.
+
+To preserve **both match-to-match variety AND exact mirror fairness** with 3 hats:
 
 - **`symmetric_center_race` (default in `proposed_17`)**:
-  - 1 free inside hat at the exact horizontal center `(r_target, (W - r_target) // 2)` where `W - r_target` is odd (`r_target = 4, c = 6` on `W = 17`).
-  - 2 free margin hats symmetrically flanking left and right at the **same row `r_target`**.
-  - Because `r_target >= 4`, neither player can snatch a hat on Turn 1; reaching row 4 requires building a real triangular support base (at least 15 bricks locally).
+  - When `target_row` is unspecified (`None`), each new match randomly selects `r_target` from valid **odd-width** mid-pyramid rows in `[max(2, W // 6), min(W - 3, W // 2)]` (on `W = 17`, rows **`{2, 4, 6, 8}`**; on `W = 18`, odd rows **`{3, 5, 7, 9}`**).
+  - Places **1 free inside hat** at the exact horizontal center `(r_target, (W - r_target) // 2)` and **2 free margin hats** symmetrically flanking left and right at the **same row `r_target`**.
+  - Because `r_target >= 2`, neither player can snatch a hat on Turn 1; every opening requires real triangular support building while varying the race height across matches.
+  - In the web UI, the 3 hats open with a smooth **bottom-center scatter animation** inspired by the original demo before settling into their randomized symmetric coordinates.
 - **`symmetric_tiered` (comparison preset `proposed_17_tiered`)**:
-  - 1 free inside hat centered higher (`r_high = 8, c = 4` on `W = 17`).
-  - 2 free margin hats symmetrically placed lower (`r_low = 3`, left and right).
+  - Randomly samples `r_low` in `[max(1, W // 8), max(2, W // 3)]` and an odd-width `r_high` in `[r_low + 2, min(W - 2, (3 * W) // 5)]`.
+  - Places 1 free inside hat centered at `(r_high, (W - r_high) // 2)` and 2 free margin hats symmetrically at `r_low`.
   - Guarantees no same-row inside/margin collision.
+- **`random` (original PDF §2 preset `original_15`)**:
+  - Samples 3 distinct coordinates uniformly across inside pyramid slots and left/right margin rows (matching the unrestricted demo rule).
 
 ### 2.4 Double Free-Hat Capture Win (Critical Analysis)
 In the lecture, the professor noted the Construct prototype bug where landing on an inside hat sharing a row with a margin hat captured both hats simultaneously — and asked us to analyze whether formalizing this as a **bonus instant-win condition** makes the game richer or breaks it.

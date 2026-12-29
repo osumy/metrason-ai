@@ -37,32 +37,56 @@ Because consecutive states from the same game share strongly correlated boards a
 
 ---
 
-## 3. Feature Engineering (`metrason/games/metrason/features.py`)
+## 3. Feature Engineering & Hand-Crafted Heuristic Baseline
 
-All 20 features are normalized, divide-by-zero-safe, and **antisymmetric** with respect to the perspective player `p` (verified automatically in the Rules & Algorithm audit).
+All 20 features (`metrason/games/metrason/features.py`) are normalized, divide-by-zero-safe, and **antisymmetric** with respect to the perspective player `p` (verified automatically in the Rules & Algorithm audit).
 
-| Feature | Definition (from perspective `p` vs `opp = 1 - p`) |
-|---|---|
-| `max_height_diff` | `(h_p - h_opp) / W` |
-| `top_row_share_diff` | Share of bricks on highest non-empty row belonging to `p` minus `opp` |
-| `top_row_sole_owner` | `+1` if only `p` occupies highest row, `-1` if only `opp`, else `0` |
-| `owned_hats_diff` | `(owned_p - owned_opp) / 3` (wall + reserve) |
-| `wall_hats_diff` | `(wall_p - wall_opp) / 3` |
-| `reserve_hats_diff` | `(reserve_p - reserve_opp) / 3` |
-| `brick_count_diff` | `(bricks_p - bricks_opp) / max(1, total_bricks)` |
-| `center_brick_diff` | Average horizontal center proximity difference in upper rows |
-| `progress_ratio` | `total_bricks / T(W)` (symmetric game-phase indicator) |
-| `free_hats_remaining` | `num_free_hats / 3` (symmetric phase indicator) |
-| `double_threat_immediate_p` | `1.0` if `p` has a legal immediate 3-hat or double-free-hat win |
-| `double_threat_immediate_opp` | Symmetric immediate-win indicator for `opp` |
-| `hat_win_progress_p` | `1.0` if `p` owns 2 hats and a free hat is immediately reachable |
-| `hat_win_progress_opp` | Symmetric 2-hat threat indicator for `opp` |
-| `upper_brick_diff` | Sum of `(row + 1)` weighted brick advantage, normalized by `T(W)` |
-| `is_to_move` | `+1.0` if `state.to_move == p`, else `-1.0` |
-| `parity_advantage` | Approximate parity `(T(W) - total_bricks) mod 2` signed by `is_to_move` |
-| `margin_hat_threat_p` | `1.0` if `p` can immediately capture a free margin hat |
-| `margin_hat_threat_opp` | Symmetric margin-capture threat for `opp` |
-| `blocked_support_diff` | Upper candidate slots blocked by `p`'s hats minus `opp`'s hats |
+We use these **exact same 20 features** in two distinct evaluation functions:
+1. **Hand-crafted Heuristic Baseline (`heuristic_eval` in `metrason/agents/heuristic_eval.py`)**: weights chosen manually from domain intuition (no regression) as an interpretable baseline:
+   $$h(s, p) = 0.99 \cdot \tanh\!\left(0.75 \sum_{i=1}^{20} w_i \cdot \phi_i(s, p)\right)$$
+   Terminal states bypass the formula and return exact `game.utility(state, player)` (`+1.0`, `0.0`, or `-1.0`).
+2. **Learned Regression Models (`metrason/ml/train_eval.py`)**: `OLS Linear`, `Ridge (α = 1000.0)`, and `MLP (32, 16, tanh)` trained on 45,650 standardized self-play samples to predict the terminal outcome `y ∈ {-1, 0, +1}`.
+
+### Complete Feature & Weight Table (Hand-Crafted vs. Learned Regression)
+
+| Feature (`φ_i`) | Definition (from perspective `p` vs `opp = 1 - p`) | Hand-Crafted `w_i` | Learned `OLS` (std.) | Learned `Ridge` (std.) |
+|---|---|---:|---:|---:|
+| `max_height_diff` | `(h_p - h_opp) / W` | `+0.80` | `+0.08425` | `+0.06559` |
+| `top_row_share_diff` | Share of bricks on highest non-empty row belonging to `p` minus `opp` | `+0.45` | `+0.17492` | `+0.06849` |
+| `top_row_sole_owner` | `+1` if only `p` occupies highest row, `-1` if only `opp`, else `0` | `+0.35` | `-0.17325` | `-0.04815` |
+| `owned_hats_diff` | `(owned_p - owned_opp) / 3` (wall + reserve) | `+1.25` | `+0.02991` | `+0.02947` |
+| `wall_hats_diff` | `(wall_p - wall_opp) / 3` | `+0.15` | `+0.02247` | `+0.02124` |
+| `reserve_hats_diff` | `(reserve_p - reserve_opp) / 3` | `+0.20` | `+0.01349` | `+0.01489` |
+| `brick_count_diff` | `(bricks_p - bricks_opp) / max(1, total_bricks)` | `+0.12` | `-0.07761` | `-0.07264` |
+| `center_brick_diff` | Average horizontal center proximity difference in upper rows | `+0.28` | `+0.21588` | `+0.20771` |
+| `progress_ratio` | `total_bricks / T(W)` (symmetric game-phase indicator) | `0.00` | `-0.02393` | `-0.01824` |
+| `free_hats_remaining` | `num_free_hats / 3` (symmetric phase indicator) | `0.00` | `-0.02192` | `-0.01579` |
+| `double_threat_immediate_p` | `1.0` if `p` has a legal immediate 3-hat or double-free-hat win | `+1.40` | `+0.05217` | `+0.04997` |
+| `double_threat_immediate_opp` | Symmetric immediate-win indicator for `opp` | `-1.40` | `0.00000` | `0.00000` |
+| `hat_win_progress_p` | `1.0` if `p` owns 2 hats and a free hat is immediately reachable | `+0.85` | `-0.00551` | `-0.00435` |
+| `hat_win_progress_opp` | Symmetric 2-hat threat indicator for `opp` | `-0.85` | `-0.01180` | `-0.01178` |
+| `upper_brick_diff` | Sum of `(row + 1)` weighted brick advantage, normalized by `T(W)` | `+0.40` | `+0.10579` | `+0.10658` |
+| `is_to_move` | `+1.0` if `state.to_move == p`, else `-1.0` | `+0.05` | `0.00000` | `0.00000` |
+| `parity_advantage` | Approximate parity `(T(W) - total_bricks) mod 2` signed by `is_to_move` | `+0.08` | `-0.01631` | `-0.01554` |
+| `margin_hat_threat_p` | `1.0` if `p` can immediately capture a free margin hat | `+0.35` | `+0.00566` | `+0.00520` |
+| `margin_hat_threat_opp` | Symmetric margin-capture threat for `opp` | `-0.35` | `0.00000` | `0.00000` |
+| `blocked_support_diff` | Upper candidate slots blocked by `p`'s hats minus `opp`'s hats | `+0.22` | `-0.02147` | `-0.01585` |
+
+*Intercepts: OLS = `-0.02751`, Ridge (`α = 1000.0`) = `-0.02751`.*
+
+> **Why three opponent/turn features learned `0.00000` in OLS/Ridge**: Training rows in `metrason/ml/dataset.py` are sampled from the **side-to-move** perspective (`p = state.to_move`), so `is_to_move` is always `+1.0` (zero variance), and immediate move flags for `opp` are always `0.0` while it is `p`'s turn. In contrast, the hand-crafted heuristic keeps non-zero weights on them because it can also be queried from a fixed root MAX perspective during search.
+
+### Move Ordering Heuristic (`metrason_move_order`)
+Outside the game-agnostic search loop (`metrason/agents/heuristic_eval.py`), candidate actions are sorted before Alpha-Beta expands them so cutoffs trigger earlier:
+1. Immediate double free-hat capture (`+50.0`, only when `allow_double_free_hat_win=True`)
+2. Free inside-hat capture (`+30.0`)
+3. Free margin-hat capture (`+20.0`)
+4. Deploy reserve hat with new brick (`+3.0`)
+5. Regular brick placement (higher `row` and closer to row center first)
+6. Pick up own wall hat (`-5.0`, lower row first)
+7. `PASS` (`-100.0`)
+
+At depth 3 on `proposed_17`, this external move-ordering hook cuts expanded nodes by **3.31×** and runtime by **7.9×** without modifying a single line inside `metrason/search/alpha_beta.py`.
 
 ---
 

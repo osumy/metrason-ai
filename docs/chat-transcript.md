@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **44**
+> Exported turns: **52**
 
 ---
 
@@ -545,5 +545,199 @@ All **28 unit tests passed** (including the new `test_endgame_returns_turn_to_tr
 
 خب من فکر میکنم پروژه تموم باشه میخوام یه بررسی نهایی انجام بدی و چت با ai رو هم که ازمون خواستن اپدیت کنی به نظرت الان آماده تحویل هستیم؟
 میشه فایل مستندات رو مشخص کنی واسم و یه متن فارسی بدی که بذارم داخل سایت بگم که راهنمای فنی مثلا این فایله و آدرسش اینجاست و فایل فلان فلانه و راهنمای اجرای بازی رو هم بیاریم تو یه فایلی و خلاصه و تک خطی موقع تحویل هم بگیم
+
+---
+
+## Turn 45 — Assistant (Aria)
+
+**بله، پروژه ۱۰۰٪ آماده تحویل است.**
+
+### چک‌لیست نهایی تأییدشده
+- مخزن عمومی گیت‌هاب: https://github.com/osumy/metrason-ai (`visibility: PUBLIC`، شاخه `main`، آخرین کامیت `016cae9`، `working tree` کاملاً تمیز)
+- تست‌های خودکار: **`28 / 28 passed`** (`python -m pytest -q`)
+- چت کامل با هوش مصنوعی به‌روزرسانی شد: **۴۴ نوبت واقعی** در `docs/chat-transcript.md`
+- فایل مستقل راهنمای نصب و اجرا اضافه شد: `docs/run-guide.md`
+- تعداد تست‌ها در `README.md` و `docs/performance-report.md` با واقعیت (`28`) هماهنگ شد
+- دکمه `How to play` + راهنمای ۴مرحله‌ای شماتیک انیمیشنی، تنظیمات تمیز `Settings` (پیش‌فرض دقیق `PDF`: قاعده ۱۵، ۳ کلاه تصادفی، برد دوکلاهه خاموش)، حالت دونفره، سکوهای `rest` و قاعده بازگشت نوبت پایانی همگی فعال و تست شده‌اند.
+
+---
+
+### راهنمای سریع فایل‌های مستندات
+| فایل | کاربرد | لینک مستقیم |
+|---|---|---|
+| `README.md` | معرفی کلی پروژه، گیف دمو، خلاصه نتایج و نقشه ریپو | https://github.com/osumy/metrason-ai/blob/main/README.md |
+| `docs/problem-statement.md` | شرح مسئله در شکل اصلی (`Metrason.pdf`) و نسخه پیشنهادی، تحلیل زوج/فرد، سایز هرم و اثبات پایان‌پذیری | https://github.com/osumy/metrason-ai/blob/main/docs/problem-statement.md |
+| `docs/architecture.md` | معماری و نمودار جداسازی `Env` / `Game` / `Agent` / `Alpha-Beta` | https://github.com/osumy/metrason-ai/blob/main/docs/architecture.md |
+| `docs/ml-eval-design.md` | مستندات طراحی مدل یادگیری ماشین (`OLS`, `Ridge`, `MLP`) برای تابع `Eval` | https://github.com/osumy/metrason-ai/blob/main/docs/ml-eval-design.md |
+| `docs/performance-report.md` | گزارش اجرا، مقایسه هرس آلفا-بتا، تحلیل واریانت‌ها و نتایج تورنمنت | https://github.com/osumy/metrason-ai/blob/main/docs/performance-report.md |
+| `docs/run-guide.md` | راهنمای نصب و اجرای تک‌خطی بازی (وب، ترمینال، دونفره، آموزش و بنچمارک) | https://github.com/osumy/metrason-ai/blob/main/docs/run-guide.md |
+| `docs/chat-transcript.md` | متن کامل پرامپت‌ها و پاسخ‌های هوش مصنوعی (۴۴ نوبت) | https://github.com/osumy/metrason-ai/blob/main/docs/chat-transcript.md |
+
+*(فایل‌های محلی: [run-guide.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/run-guide.md)، [problem-statement.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/problem-statement.md)، [architecture.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/architecture.md)، [ml-eval-design.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/ml-eval-design.md)، [performance-report.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/performance-report.md)، [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md)، [README.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/README.md))*
+
+---
+
+### متن آماده برای قرار دادن در سایت درس (LMS)
+
+```text
+با سلام و احترام،
+مخزن کامل پروژه بازی متراسن (Metrason AI) به صورت عمومی در آدرس زیر در دسترس است:
+https://github.com/osumy/metrason-ai
+
+اجرای سریع بازی (بدون نیاز به نصب پکیج اضافی — فقط Python 3.10+):
+git clone https://github.com/osumy/metrason-ai.git && cd metrason-ai && python -m scripts.demo --mode web --port 8000
+
+(سپس آدرس http://127.0.0.1:8000 را در مرورگر باز کنید. در حالت پیش‌فرض بازی با قواعد اصلی PDF یعنی قاعده ۱۵، ۳ کلاه تصادفی، شروع‌کننده تصادفی و حریف Alpha-Beta با تابع ارزیابی Ridge اجرا می‌شود و در بخش Settings امکان تغییر عرض زمین، چیدمان کلاه‌ها، مود دونفره، رنگ بازیکن و نوع مدل هوش مصنوعی فراهم است.)
+
+راهنمای دسترسی به مواد تحویل‌دادنی:
+- معرفی کلی، گیف دمو و ساختار مخزن:
+  https://github.com/osumy/metrason-ai/blob/main/README.md
+- مستندات شرح مسئله (نسخه اصلی و پیشنهادی) و تحلیل ریاضی:
+  https://github.com/osumy/metrason-ai/blob/main/docs/problem-statement.md
+- مستندات معماری و جداسازی کلاس‌های انتزاعی (Env / Game / Agent / Alpha-Beta):
+  https://github.com/osumy/metrason-ai/blob/main/docs/architecture.md
+- مستندات طراحی مدل یادگیری ماشین برای تابع Eval (OLS / Ridge / MLP):
+  https://github.com/osumy/metrason-ai/blob/main/docs/ml-eval-design.md
+- گزارش اجرا و ارزیابی عملکرد و کارایی (همراه با نمودارها):
+  https://github.com/osumy/metrason-ai/blob/main/docs/performance-report.md
+- راهنمای نصب و اجرای تک‌خطی (وب، ترمینال، دونفره، تست‌ها، آموزش و بنچمارک):
+  https://github.com/osumy/metrason-ai/blob/main/docs/run-guide.md
+- متن کامل گفتگو با هوش مصنوعی:
+  https://github.com/osumy/metrason-ai/blob/main/docs/chat-transcript.md
+
+ساختار کدها:
+- محیط و رابط‌های انتزاعی (Env / Game / Agent): پوشه metrason/core/
+- الگوریتم‌های جستجوی Minimax و Alpha-Beta (مستقل از بازی): پوشه metrason/search/
+- پیاده‌سازی قواعد بازی متراسن و ویژگی‌ها: پوشه metrason/games/metrason/
+- کنشگرها (Alpha-Beta، Random، Greedy، Human و بارگذار مدل JSON): پوشه metrason/agents/
+- تولید داده، آموزش مدل رگرسیون و ارزیابی/تولید گیف: پوشه‌های metrason/ml/ و metrason/eval/
+- رابط وب تعاملی و اسکریپت‌های اجرا: پوشه‌های metrason/web/ و scripts/
+- مدل‌های آموزش‌دیده (JSON) و خروجی بنچمارک‌ها: پوشه‌های models/ و results/
+- آزمون‌های خودکار (۲۸ تست موفق): پوشه tests/
+```
+
+موفق باشی؛ کارت عالی و خیلی مرتب آماده تحویل شد!
+
+---
+
+## Turn 46 — User
+
+یه فایل زیپ هم میدی تو سایت اپلود کنم لینک هارو با توجه به زیپ بده میخوام به گیت هاب یه بار کلا لینگ دیم
+
+---
+
+## Turn 47 — Assistant (Aria)
+
+فایل زیپ تمیز و آماده آپلود (بدون `.git` و فایل‌های کش مثل `__pycache__` و `.pytest_cache`) ساخته شد:
+
+📦 **فایل زیپ تحویل:** [metrason-ai.zip](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai.zip)  
+📊 **تعداد فایل‌ها:** ۶۴ فایل | **حجم:** `736.1 KB`
+
+---
+
+### متن آماده برای قرار دادن در سایت درس (LMS)
+
+```text
+با سلام و احترام،
+فایل کامل پروژه بازی متراسن (Metrason AI) به صورت فشرده (metrason-ai.zip) پیوست شده است و همچنین در مخزن عمومی گیت‌هاب زیر در دسترس است:
+https://github.com/osumy/metrason-ai
+
+اجرای سریع بازی (بدون نیاز به نصب پکیج اضافی — فقط Python 3.10+):
+پس از استخراج فایل زیپ، داخل پوشه metrason-ai دستور زیر را اجرا کنید:
+python -m scripts.demo --mode web --port 8000
+
+(سپس آدرس http://127.0.0.1:8000 را در مرورگر باز کنید. در حالت پیش‌فرض بازی با قواعد اصلی PDF یعنی قاعده ۱۵، ۳ کلاه تصادفی، شروع‌کننده تصادفی و حریف Alpha-Beta با تابع ارزیابی Ridge اجرا می‌شود و در بخش Settings امکان تغییر عرض زمین، چیدمان کلاه‌ها، مود دونفره، رنگ بازیکن و نوع مدل هوش مصنوعی فراهم است.)
+
+مسیر فایل‌های مستندات داخل فایل زیپ (پوشه metrason-ai/):
+- معرفی کلی، گیف دمو و نقشه مخزن:          README.md
+- شرح مسئله (نسخه اصلی و پیشنهادی):        docs/problem-statement.md
+- معماری و جداسازی کلاس‌های انتزاعی:         docs/architecture.md
+- طراحی مدل یادگیری ماشین برای تابع Eval:   docs/ml-eval-design.md
+- گزارش اجرا و ارزیابی عملکرد و کارایی:      docs/performance-report.md
+- راهنمای نصب و اجرای تک‌خطی:               docs/run-guide.md
+- متن کامل گفتگو با هوش مصنوعی:             docs/chat-transcript.md
+
+مسیر کدهای منبع داخل فایل زیپ (پوشه metrason-ai/):
+- محیط و رابط‌های انتزاعی (Env / Game / Agent):   metrason/core/
+- الگوریتم‌های جستجوی Minimax و Alpha-Beta:       metrason/search/
+- قواعد بازی متراسن و استخراج ویژگی‌ها:           metrason/games/metrason/
+- کنشگرها (Alpha-Beta، Random، Greedy، Human):    metrason/agents/
+- تولید داده، آموزش مدل رگرسیون و بنچمارک/گیف:    metrason/ml/ و metrason/eval/
+- رابط وب تعاملی و اسکریپت‌های اجرا:              metrason/web/ و scripts/
+- مدل‌های آموزش‌دیده (JSON) و خروجی بنچمارک‌ها:   models/ و results/
+- نمودارها و گیف دمو:                             assets/
+- آزمون‌های خودکار (۲۸ تست موفق):                  tests/
+```
+
+*(کافیست فایل `metrason-ai.zip` را آپلود کنی و متن بالا را داخل کادر پاسخ پیست کنی!)*
+
+---
+
+## Turn 48 — User
+
+خب من تحویل دادم داخل جایی هیوریستیک رو توضیح دادیم؟
+
+---
+
+## Turn 49 — Assistant (Aria)
+
+راستش را بگویم:
+- **در کد ([heuristic_eval.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/agents/heuristic_eval.py)):** کامل و تمیز کامنت‌گذاری و تعریف شده است.
+- **در مستندات ([ml-eval-design.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/ml-eval-design.md)):** جدول هر ۲۰ ویژگی، نتایج مقایسه عددی `Heuristic` با `OLS` / `Ridge` / `MLP` و دلیل عملکردش در تورنمنت هست، **اما جدول دقیق خودِ ۲۰ وزن دستی `HEURISTIC_WEIGHTS` و فرمول `0.99 * tanh(0.75 * Σ wᵢ xᵢ)` را در یک بخش مستقل داخل `.md` نیاورده بودیم.**
+
+### خلاصه دقیق هیوریستیک دست‌ساز (اگر برای ارائه/سؤال استاد لازم داشتی)
+در حالات پایانی مقدار دقیق `game.utility(state, player)` (`+1`, `0`, `-1`) برگردانده می‌شود و در حالات غیرپایانی:
+
+$$h(s, p) = 0.99 \cdot \tanh\!\left(0.75 \sum_{i=1}^{20} w_i \cdot \phi_i(s, p)\right)$$
+
+که خروجی را داخل `(-0.99, 0.99)` نگه می‌دارد تا برد/باخت واقعی (`±1.0`) همیشه بر تخمین هیوریستیک غلبه کند. مهم‌ترین وزن‌ها:
+- `double_threat_immediate_p / opp`: **`+1.40 / -1.40`** (تهدید برد فوری ۳‌کلاهه یا دوکلاهه)
+- `owned_hats_diff`: **`+1.25`** (اختلاف مجموع کلاه‌ها)
+- `hat_win_progress_p / opp`: **`+0.85 / -0.85`** (داشتن ۲ کلاه + دسترسی به کلاه آزاد)
+- `max_height_diff`: **`+0.80`** (اختلاف ارتفاع بیشترین آجر)
+- `top_row_share_diff`: **`+0.45`** و `top_row_sole_owner`: **`+0.35`** (مالکیت ردیف بالا)
+- `upper_brick_diff`: **`+0.40`** (تراکم آجرهای بالایی)
+- `margin_hat_threat_p / opp`: **`+0.35 / -0.35`** (دسترسی فوری به کلاه حاشیه)
+- `center_brick_diff`: **`+0.28`** (کنترل مرکز هرم)
+- `blocked_support_diff`: **`+0.22`** (مسدودسازی تکیه‌گاه‌های حریف با کلاه)
+- `reserve_hats_diff`: **`+0.20`** و `wall_hats_diff`: **`+0.15`**
+
+و تابع مرتب‌سازی حرکت `metrason_move_order` هم به ترتیب: **برد/گرفتن دو کلاه آزاد (`50`) → کلاه داخل (`30`) → کلاه حاشیه (`20`) → رها کردن کلاه ذخیره (`3`) → ردیف بالاتر و نزدیک‌تر به مرکز → برداشتن کلاه → `PASS`** را اولویت می‌دهد (و در عمق ۳ باعث **`3.31×` گره کمتر** می‌شود).
+
+اگر می‌خواهی، همین الان این بخش را به **`docs/ml-eval-design.md`** اضافه و روی گیت‌هاب پوش کنم (چون لینک گیت‌هابت را هم داده‌ای، استاد نسخه کامل‌تر را می‌بیند).
+
+---
+
+## Turn 50 — User
+
+هیوریستیک رو با رگرشن ساختیم یا ویژگی در اوردیم
+
+---
+
+## Turn 51 — Assistant (Aria)
+
+**هر دو!** اول ویژگی‌ها را استخراج کردیم و بعد روی **همان ۲۰ ویژگی** هم یک هیوریستیک دست‌ساز ساختیم و هم مدل‌های رگرسیون را آموزش دادیم:
+
+1. **استخراج ویژگی (`metrason/games/metrason/features.py`):**
+   - ۲۰ ویژگی عددی و متقارن طراحی کردیم (مثل اختلاف ارتفاع بیشترین آجر، سهم ردیف بالا، اختلاف کلاه‌ها، کنترل مرکز، تهدید برد فوری، مسدودسازی تکیه‌گاه و ...).
+
+2. **هیوریستیک دست‌ساز (`heuristic_eval` در `metrason/agents/heuristic_eval.py`):**
+   - وزن‌هایش **با رگرسیون ساخته نشده‌اند**؛ بلکه دستی و بر اساس شهود قواعد بازی تنظیم شده‌اند تا یک **خط مبنا (Baseline)** برای مقایسه باشد.
+
+3. **مدل‌های رگرسیونی (`metrason/ml/train_eval.py` → `models/*.json`):**
+   - همان ۲۰ ویژگی را از **۴۵٬۶۵۰ حالتِ ۱٬۶۰۰ بازی self-play** درآوردیم و وزن‌ها را **با یادگیری ماشین (رگرسیون)** روی نتیجه نهایی بازی (`+1` برد، `0` مساوی، `-1` باخت) آموزش دادیم:
+     - **رگرسیون خطی (`OLS Linear`)**
+     - **رگرسیون `Ridge` (`α = 1000`)** — *مدل پیش‌فرض در بازی وب (`Alpha-Beta · Ridge ML`)*
+     - **شبکه عصبی (`MLP (32, 16)`)**
+
+پس در یک جمله برای دفاع/ارائه:
+> «ما ۲۰ ویژگی مهندسی‌شده از وضعیت بازی استخراج کردیم، یک هیوریستیک دستی به‌عنوان خط مبنا ساختیم، و سپس با تولید ۱٬۶۰۰ بازی self-play و **رگرسیون خطی / Ridge / MLP** وزن بهینه همین ویژگی‌ها را برای تابع ارزیابی (`Eval`) یاد گرفتیم.»
+
+---
+
+## Turn 52 — User
+
+او خب من میخوام دوباره تحویل بدم پروژه رو بیزحمت دوباره فایل زیپ بساز و متن داکیومنت دقیق کارایی که واسه هیوریستیک کردیم چه ویژگی ها بعد بگیم که رگرشن زدیم بعد اینکه داخل این فایل یه عکسی میبینم لود نمیشه یه چکی بزن اونو
+به طور کلی چک کن همه چیز رو توضیح داده باشیم
 
 ---

@@ -32,10 +32,12 @@ pip install -r requirements-dev.txt
 
 ```bash
 # Play interactively in the browser (sunlit sky & origami Canvas UI)
+# Defaults to base width 15 vs AI; adjust base width (7-22) or switch to Two Players inside "Match & notes"
 python -m scripts.demo --mode web --port 8000
 
-# Play interactively in the terminal
-python -m scripts.demo --mode cli-human --preset proposed_17 --depth 2
+# Play interactively in the terminal (vs AI or local 2-player)
+python -m scripts.demo --mode cli-human --preset default_15 --base-width 15 --depth 2
+python -m scripts.demo --mode human-vs-human --base-width 15
 
 # Watch Alpha-Beta (Ridge ML eval) vs Greedy
 python -m scripts.demo --mode ab-vs-greedy --depth 2 --eval ridge --seed 42

@@ -65,7 +65,9 @@ When a new brick is placed at `(r, c)`:
 
 Every modification proposed for this project is configurable via `GameConfig` (`metrason/games/metrason/config.py`) so the original rules (`original_15`, `prototype_13`) and proposed variants (`proposed_17`, `proposed_17_tiered`, `proposed_18`, `proposed_19`, `proposed_20`) can be directly compared and benchmarked.
 
-### 2.1 Board Size Selection: `W = 17` (Analysis of `13` to `20`)
+### 2.1 Configurable Board Size: Default `W = 15` (Analysis of `13` to `20`)
+
+The playable default is **`W = 15`** (`default_15`, `T(15) = 120` brick slots, matching `Metrason.pdf`), and the base width is **fully configurable** at runtime — via `GameConfig(base_width=...)`, the CLI `--base-width` flag, or the **Pyramid base width (`7–22`)** slider in the web UI. We also benchmark `W = 17`–`20` (`proposed_17`–`proposed_20`) to study scaling inside the professor's recommended range:
 
 | Base Width `W` | Total Bricks `T(W)` | Parity | Hatless Last-Brick Winner | Exact Center on Row 0? | Full-Game Feasibility |
 |---:|---:|---|---|---|---|
@@ -94,17 +96,17 @@ In the original Construct demo (`play.tyact.com/Metrason/v1/102`), every reload 
 
 To preserve **both match-to-match variety AND exact mirror fairness** with 3 hats:
 
-- **`symmetric_center_race` (default in `proposed_17`)**:
-  - When `target_row` is unspecified (`None`), each new match randomly selects `r_target` from valid **odd-width** mid-pyramid rows in `[max(2, W // 6), min(W - 3, W // 2)]` (on `W = 17`, rows **`{2, 4, 6, 8}`**; on `W = 18`, odd rows **`{3, 5, 7, 9}`**).
-  - Places **1 free inside hat** at the exact horizontal center `(r_target, (W - r_target) // 2)` and **2 free margin hats** symmetrically flanking left and right at the **same row `r_target`**.
-  - Because `r_target >= 2`, neither player can snatch a hat on Turn 1; every opening requires real triangular support building while varying the race height across matches.
-  - In the web UI, the 3 hats open with a smooth **bottom-center scatter animation** inspired by the original demo before settling into their randomized symmetric coordinates.
-- **`symmetric_tiered` (comparison preset `proposed_17_tiered`)**:
-  - Randomly samples `r_low` in `[max(1, W // 8), max(2, W // 3)]` and an odd-width `r_high` in `[r_low + 2, min(W - 2, (3 * W) // 5)]`.
-  - Places 1 free inside hat centered at `(r_high, (W - r_high) // 2)` and 2 free margin hats symmetrically at `r_low`.
-  - Guarantees no same-row inside/margin collision.
+- **`symmetric_tiered` (default in `proposed_17` and `proposed_17_tiered`)**:
+  - Randomly samples **distinct** heights for the center hat (`r_center`, odd-width row) and the symmetric margin pair (`r_margin`), always separated vertically by **at least 2 rows** (`|r_center - r_margin| >= 2`).
+  - Produces either an **arch** (high center prize, lower flanking hats) or an **inverted-V** (low center prize, higher flanking hats) while preserving 100% left-right mirror fairness.
+  - Because `r_center` and `r_margin` differ, the 3 hats sit naturally across different sky elevations instead of one flat horizontal line.
+- **`symmetric_center_race` (selectable preset `proposed_17_center_race`, `proposed_18`–`20`)**:
+  - When `target_row` is unspecified (`None`), each new match randomly selects `r_target` from valid **odd-width** mid-pyramid rows in `[max(2, W // 6), min(W - 3, W // 2)]` (on `W = 17`, rows **`{2, 4, 6, 8}`**).
+  - Places **1 free inside hat** at the exact horizontal center `(r_target, (W - r_target) // 2)` and **2 free margin hats** symmetrically flanking left and right at the **same row `r_target`**, creating the horizontal same-row Double-Free-Hat race.
 - **`random` (original PDF §2 preset `original_15`)**:
-  - Samples 3 distinct coordinates uniformly across inside pyramid slots and left/right margin rows (matching the unrestricted demo rule).
+  - Samples 3 distinct coordinates uniformly across inside pyramid slots and left/right margin rows — all 3 hats can sit at 3 completely independent heights (matching the unrestricted demo rule).
+
+In the web UI, all presets open with a smooth **bottom-center scatter animation** inspired by the original demo before settling into their randomized coordinates.
 
 ### 2.4 Double Free-Hat Capture Win (Critical Analysis)
 In the lecture, the professor noted the Construct prototype bug where landing on an inside hat sharing a row with a margin hat captured both hats simultaneously — and asked us to analyze whether formalizing this as a **bonus instant-win condition** makes the game richer or breaks it.

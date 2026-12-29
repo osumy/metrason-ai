@@ -7,6 +7,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 from pathlib import Path
 import sys
@@ -75,11 +76,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Metrason AI interactive & automated demo")
     parser.add_argument(
         "--mode",
-        choices=["cli-human", "ab-vs-random", "ab-vs-greedy", "ab-vs-ab", "web"],
+        choices=["cli-human", "human-vs-human", "ab-vs-random", "ab-vs-greedy", "ab-vs-ab", "web"],
         default="ab-vs-greedy",
         help="Demo execution mode (default: ab-vs-greedy)",
     )
-    parser.add_argument("--preset", default="proposed_17", help="GameConfig preset name")
+    parser.add_argument("--preset", default="default_15", help="GameConfig preset name")
+    parser.add_argument(
+        "--base-width",
+        type=int,
+        default=None,
+        help="Optional override for pyramid base width (e.g., 13, 15, 17, 18, 20)",
+    )
     parser.add_argument("--depth", type=int, default=2, help="Alpha-Beta search depth")
     parser.add_argument(
         "--eval",
@@ -102,6 +109,10 @@ def main() -> None:
 
     eval_fn, resolved_eval = _resolve_eval(args.eval_name)
     cfg = CONFIG_PRESETS[args.preset]
+    if args.base_width is not None:
+        if args.base_width < 3:
+            raise SystemExit("--base-width must be >= 3")
+        cfg = dataclasses.replace(cfg, base_width=args.base_width, target_row=None)
     game = MetrasonGame(cfg)
     env = TurnBasedEnv(game)
     players = list(game.players())
@@ -117,6 +128,9 @@ def main() -> None:
     if args.mode == "cli-human":
         a0 = HumanAgent(name="Human")
         a1 = ab0
+    elif args.mode == "human-vs-human":
+        a0 = HumanAgent(name="Orange (Human)")
+        a1 = HumanAgent(name="Pink (Human)")
     elif args.mode == "ab-vs-random":
         a0 = ab0
         a1 = RandomAgent(seed=args.seed, name="Random")

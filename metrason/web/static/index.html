@@ -560,20 +560,28 @@
       <div class="field">
         <label for="presetSelect">Board preset</label>
         <select id="presetSelect">
-          <option value="proposed_17">Proposed pyramid (base 17, center race)</option>
-          <option value="proposed_17_tiered">Proposed pyramid (base 17, tiered hats)</option>
-          <option value="original_15">Original PDF rules (base 15, random hats)</option>
-          <option value="prototype_13">Lecture prototype (base 13, random hats)</option>
+          <option value="default_15">Default pyramid (base 15, varied symmetric heights)</option>
+          <option value="original_15">Original PDF rules (base 15, 3 random heights)</option>
+          <option value="prototype_13">Lecture prototype (base 13, 3 random heights)</option>
+          <option value="proposed_17">Proposed pyramid (base 17, varied symmetric heights)</option>
+          <option value="proposed_17_center_race">Proposed pyramid (base 17, same-row center race)</option>
+          <option value="proposed_17_tiered">Proposed pyramid (base 17, tiered, no double-hat win)</option>
           <option value="proposed_18">Wide pyramid (base 18, center race)</option>
           <option value="proposed_20">Full pyramid (base 20, center race)</option>
         </select>
       </div>
 
       <div class="field">
-        <label for="sideSelect">Your side</label>
+        <label for="baseWidthRange">Pyramid base width: <strong id="baseWidthValue">15</strong></label>
+        <input id="baseWidthRange" type="range" min="7" max="22" step="1" value="15" />
+      </div>
+
+      <div class="field">
+        <label for="sideSelect">Game mode</label>
         <select id="sideSelect">
-          <option value="orange">Orange</option>
-          <option value="pink">Pink</option>
+          <option value="orange">Play vs AI (you are Orange)</option>
+          <option value="pink">Play vs AI (you are Pink)</option>
+          <option value="both">Two players (Human vs Human)</option>
           <option value="none">Watch AI vs AI</option>
         </select>
       </div>
@@ -650,6 +658,8 @@
       const drawer = document.getElementById("drawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
       const presetSelect = document.getElementById("presetSelect");
+      const baseWidthRange = document.getElementById("baseWidthRange");
+      const baseWidthValue = document.getElementById("baseWidthValue");
       const sideSelect = document.getElementById("sideSelect");
       const aiSelect = document.getElementById("aiSelect");
       const depthRange = document.getElementById("depthRange");
@@ -864,6 +874,11 @@
         const x = g.originX + (c + 0.5 * r) * g.brickW;
         const y = g.groundY - (r + 1) * g.brickH;
         return { x, y, w: g.brickW, h: g.brickH };
+      }
+
+      function isHumanTurn() {
+        if (!session || session.is_terminal || session.human_side === "none") return false;
+        return session.human_side === "both" || session.to_move === session.human_side;
       }
 
       function hitTestCell(px, py) {
@@ -1175,6 +1190,74 @@
         ctx.fillRect(g.originX - plinthPad, groundY + Math.max(10, g.brickH * 0.36) - 3, g.totalPyramidW + plinthPad * 2, 3);
       }
 
+      function drawReservePedestals(g, hats, activeDeployPlayer) {
+        const resOrange = hats.filter((ht) => ht.status === "reserve" && ht.owner === 0);
+        const resPink = hats.filter((ht) => ht.status === "reserve" && ht.owner === 1);
+        const trayW = Math.max(88, Math.min(138, g.brickW * 3.1));
+        const trayH = 8;
+        const trayY = g.groundY + Math.max(26, g.brickH * 1.15);
+        const sidePad = Math.max(20, Math.min(48, g.w * 0.032));
+        const maxLeftX = Math.max(sidePad, g.originX - trayW - 24);
+        const leftX = g.w > g.totalPyramidW + trayW * 2 + 80 ? maxLeftX : sidePad;
+        const rightX = g.w > g.totalPyramidW + trayW * 2 + 80
+          ? Math.min(g.w - trayW - sidePad, g.originX + g.totalPyramidW + 24)
+          : g.w - trayW - sidePad;
+
+        const drawShelf = (x, label, ownerStyle, count, isDeploying) => {
+          ctx.save();
+          // Subtle soft turf shadow under shelf
+          ctx.fillStyle = "rgba(26, 40, 26, 0.24)";
+          drawRoundedRect(x + 2, trayY + 3, trayW, trayH, 4);
+          ctx.fill();
+
+          // Warm stone/timber rest shelf
+          ctx.fillStyle = ownerStyle === "orange" ? "#dfd5c3" : "#e2d6d8";
+          drawRoundedRect(x, trayY, trayW, trayH, 4);
+          ctx.fill();
+          ctx.strokeStyle = isDeploying
+            ? "#fff8e8"
+            : (ownerStyle === "orange" ? "rgba(179, 73, 28, 0.35)" : "rgba(150, 52, 89, 0.35)");
+          ctx.lineWidth = isDeploying ? 2 : 1;
+          drawRoundedRect(x, trayY, trayW, trayH, 4);
+          ctx.stroke();
+
+          // Label below shelf
+          ctx.font = '600 13px "Segoe UI", system-ui, -apple-system, sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "rgba(247, 243, 234, 0.90)";
+          ctx.fillText(count > 0 ? `${label} (${count})` : label, x + trayW / 2, trayY + trayH + 6);
+
+          // Render actual folded paper reserve hats neatly perched on the shelf
+          const hatSize = Math.max(24, Math.min(34, trayW * 0.28));
+          if (count > 0) {
+            const spacing = Math.min(hatSize * 1.12, (trayW - 18) / Math.max(1, count));
+            const startX = x + trayW / 2 - ((count - 1) * spacing) / 2;
+            const pulse = isDeploying && !prefersReducedMotion ? -3 - Math.sin(elapsed * 5.0) * 2.5 : 0;
+            for (let i = 0; i < count; i++) {
+              drawOrigamiHat(startX + i * spacing, trayY - 1, hatSize, ownerStyle, i === 0 ? pulse : 0, 0);
+            }
+          } else {
+            // Subtle dashed outline hint where a picked-up hat will rest
+            ctx.setLineDash([3, 3]);
+            ctx.strokeStyle = "rgba(247, 243, 234, 0.32)";
+            ctx.lineWidth = 1.2;
+            const cx = x + trayW / 2;
+            const cy = trayY - 12;
+            ctx.beginPath();
+            ctx.moveTo(cx - 14, cy + 9);
+            ctx.lineTo(cx, cy - 5);
+            ctx.lineTo(cx + 14, cy + 9);
+            ctx.closePath();
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        drawShelf(leftX, "Orange rest", "orange", resOrange.length, activeDeployPlayer === 0);
+        drawShelf(rightX, "Pink rest", "pink", resPink.length, activeDeployPlayer === 1);
+      }
+
       function drawBrick(rect, owner, animProgress, highlighted) {
         const pad = Math.max(1, rect.w * 0.032);
         const dropOffset = animProgress < 1 ? (1 - easeOutBack(animProgress)) * -rect.h * 2.2 : 0;
@@ -1323,7 +1406,7 @@
         });
 
         // Subtle slot guides for legal moves in active mode
-        const canHumanClick = !busy && !session.is_terminal && session.to_move === session.human_side;
+        const canHumanClick = !busy && isHumanTurn();
 
         if (canHumanClick && (actionMode === "place_brick" || actionMode === "place_with_hat")) {
           legalSet.forEach((key) => {
@@ -1429,6 +1512,12 @@
             }
           }
         });
+
+        // Draw perched reserve (rest) hats on subtle meadow pedestals
+        const deployPlayer = canHumanClick && actionMode === "place_with_hat"
+          ? (session.to_move === "orange" ? 0 : 1)
+          : null;
+        drawReservePedestals(g, st.hats, deployPlayer);
 
         // Draw particles
         particles.forEach((p) => {
@@ -1559,8 +1648,10 @@
         } else {
           resultBanner.classList.add("hidden");
           const who = session.to_move === "orange" ? "Orange" : "Pink";
-          turnNote.textContent = session.human_side === session.to_move ? `Your turn (${who})` : `${who} thinking`;
-          if (hasPass && session.human_side === session.to_move) {
+          turnNote.textContent = session.human_side === "both"
+            ? `${who} to play`
+            : (isHumanTurn() ? `Your turn (${who})` : `${who} thinking`);
+          if (hasPass && isHumanTurn()) {
             showToast("No bricks fit. Pick up one of your hats to reopen, or pass.");
           } else {
             showToast("");
@@ -1611,6 +1702,7 @@
         try {
           session = await postJson("/api/new", {
             preset: presetSelect.value,
+            base_width: Number(baseWidthRange.value),
             human_side: sideSelect.value,
             ai_type: aiSelect.value,
             depth: Number(depthRange.value),
@@ -1675,11 +1767,11 @@
         const rect = canvas.getBoundingClientRect();
         const hit = hitTestCell(e.clientX - rect.left, e.clientY - rect.top);
         hoverCell = hit ? { r: hit.r, c: hit.c } : null;
-        canvas.style.cursor = hit && !busy && session && session.to_move === session.human_side ? "pointer" : "default";
+        canvas.style.cursor = hit && !busy && isHumanTurn() ? "pointer" : "default";
       });
       canvas.addEventListener("mouseleave", () => { hoverCell = null; });
       canvas.addEventListener("click", (e) => {
-        if (!session || busy || session.is_terminal || session.to_move !== session.human_side) return;
+        if (!session || busy || !isHumanTurn()) return;
         const rect = canvas.getBoundingClientRect();
         const hit = hitTestCell(e.clientX - rect.left, e.clientY - rect.top);
         if (hit && hit.action) sendMove(hit.action);
@@ -1696,7 +1788,21 @@
       document.getElementById("drawerBtn").addEventListener("click", openDrawer);
       document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
       drawerBackdrop.addEventListener("click", closeDrawer);
+      sideSelect.addEventListener("change", () => {
+        const isTwoPlayer = sideSelect.value === "both";
+        aiSelect.disabled = isTwoPlayer;
+        depthRange.disabled = isTwoPlayer;
+      });
       depthRange.addEventListener("input", () => { depthValue.textContent = depthRange.value; });
+      baseWidthRange.addEventListener("input", () => { baseWidthValue.textContent = baseWidthRange.value; });
+      presetSelect.addEventListener("change", () => {
+        const opt = presetSelect.selectedOptions[0];
+        const w = opt && opt.dataset.width ? Number(opt.dataset.width) : null;
+        if (w) {
+          baseWidthRange.value = String(w);
+          baseWidthValue.textContent = String(w);
+        }
+      });
       const soundIconOn = document.getElementById("soundIconOn");
       const soundIconOff = document.getElementById("soundIconOff");
       const soundLabel = document.getElementById("soundLabel");
@@ -1722,10 +1828,12 @@
           if (!Array.isArray(data.presets) || !data.presets.length) return;
           const current = presetSelect.value;
           const labels = {
-            proposed_17: "Proposed pyramid (base 17, center race)",
-            proposed_17_tiered: "Proposed pyramid (base 17, tiered hats)",
-            original_15: "Original PDF rules (base 15, random hats)",
-            prototype_13: "Lecture prototype (base 13, random hats)",
+            default_15: "Default pyramid (base 15, varied symmetric heights)",
+            original_15: "Original PDF rules (base 15, 3 random heights)",
+            prototype_13: "Lecture prototype (base 13, 3 random heights)",
+            proposed_17: "Proposed pyramid (base 17, varied symmetric heights)",
+            proposed_17_center_race: "Proposed pyramid (base 17, same-row center race)",
+            proposed_17_tiered: "Proposed pyramid (base 17, tiered, no double-hat win)",
             proposed_18: "Wide pyramid (base 18, center race)",
             proposed_19: "Wide pyramid (base 19, center race)",
             proposed_20: "Full pyramid (base 20, center race)",
@@ -1735,10 +1843,16 @@
             if (String(p.name).startsWith("tiny_")) return;
             const opt = document.createElement("option");
             opt.value = p.name;
+            opt.dataset.width = String(p.width);
             opt.textContent = labels[p.name] || `${p.name} (base ${p.width})`;
             presetSelect.appendChild(opt);
           });
           if ([...presetSelect.options].some((o) => o.value === current)) presetSelect.value = current;
+          const activeOpt = presetSelect.selectedOptions[0];
+          if (activeOpt && activeOpt.dataset.width) {
+            baseWidthRange.value = activeOpt.dataset.width;
+            baseWidthValue.textContent = activeOpt.dataset.width;
+          }
         } catch (_) {
           // Keep built-in fallback options if fetch fails
         }

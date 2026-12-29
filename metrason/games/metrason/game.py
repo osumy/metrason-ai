@@ -91,33 +91,47 @@ class MetrasonGame(Game[MetrasonState, Action, int]):
             return tuple(hats)
 
         if setup == "symmetric_tiered":
+            # Randomly vary BOTH center and margin heights while keeping exact left-right symmetry.
+            # Center and margin hats are always separated by at least 2 rows (arch OR inverted-V).
             if self.config.target_row is not None:
-                r_low = max(1, min(w - 4, self.config.target_row))
+                r_margin = max(1, min(w - 4, self.config.target_row))
+                center_candidates = [
+                    r for r in range(r_margin + 2, min(w - 2, max(r_margin + 2, (3 * w) // 5)) + 1)
+                    if (w - r) % 2 == 1
+                ]
             else:
-                low_candidates = list(range(max(1, w // 8), max(2, min(w - 4, w // 3)) + 1))
-                r_low = rng.choice(low_candidates)
-            high_candidates = [
-                r for r in range(r_low + 2, min(w - 2, max(r_low + 2, (3 * w) // 5)) + 1) if (w - r) % 2 == 1
-            ]
-            if high_candidates:
-                r_high = rng.choice(high_candidates)
+                band_lo = max(1, w // 8)
+                band_hi = max(band_lo + 2, min(w - 3, (3 * w) // 5))
+                odd_rows = [r for r in range(band_lo, band_hi + 1) if (w - r) % 2 == 1]
+                r_margin_choices = list(range(band_lo, min(band_hi, max(band_lo + 1, w // 2)) + 1))
+                r_center_pick = rng.choice(odd_rows) if odd_rows else self.config.default_target_row()
+                separated_margins = [r for r in r_margin_choices if abs(r - r_center_pick) >= 2]
+                if separated_margins:
+                    r_margin = rng.choice(separated_margins)
+                    center_candidates = [r_center_pick]
+                else:
+                    r_margin = max(1, min(w - 4, w // 5))
+                    center_candidates = [r for r in odd_rows if abs(r - r_margin) >= 2]
+
+            if center_candidates:
+                r_center = rng.choice(center_candidates)
             else:
-                r_high = min(w - 2, max(r_low + 2, w // 2))
-                if (w - r_high) % 2 == 0 and r_high + 1 <= w - 2:
-                    r_high += 1
-            c_mid_high = (w - r_high) // 2
+                r_center = min(w - 2, max(r_margin + 2, w // 2))
+                if (w - r_center) % 2 == 0 and r_center + 1 <= w - 2:
+                    r_center += 1
+            c_mid_center = (w - r_center) // 2
             hats = []
             if n == 1:
-                hats.append(Hat(hat_id=0, status="free_inside", row=r_high, col=c_mid_high))
+                hats.append(Hat(hat_id=0, status="free_inside", row=r_center, col=c_mid_center))
             elif n == 2:
-                hats.append(Hat(hat_id=0, status="free_margin", row=r_low, side="left"))
-                hats.append(Hat(hat_id=1, status="free_margin", row=r_low, side="right"))
+                hats.append(Hat(hat_id=0, status="free_margin", row=r_margin, side="left"))
+                hats.append(Hat(hat_id=1, status="free_margin", row=r_margin, side="right"))
             else:
-                hats.append(Hat(hat_id=0, status="free_inside", row=r_high, col=c_mid_high))
-                hats.append(Hat(hat_id=1, status="free_margin", row=r_low, side="left"))
-                hats.append(Hat(hat_id=2, status="free_margin", row=r_low, side="right"))
+                hats.append(Hat(hat_id=0, status="free_inside", row=r_center, col=c_mid_center))
+                hats.append(Hat(hat_id=1, status="free_margin", row=r_margin, side="left"))
+                hats.append(Hat(hat_id=2, status="free_margin", row=r_margin, side="right"))
                 for hid in range(3, n):
-                    r_extra = min(w - 2, r_high + ((hid - 2) // 2))
+                    r_extra = min(w - 2, r_center + ((hid - 2) // 2))
                     c_extra = (w - r_extra) // 2
                     hats.append(Hat(hat_id=hid, status="free_inside", row=r_extra, col=c_extra))
             return tuple(hats)

@@ -15,10 +15,10 @@ VALID_HAT_SETUPS: tuple[str, ...] = (
 class GameConfig:
     """Immutable configuration for a Metrason game instance."""
 
-    name: str = "proposed_17"
-    base_width: int = 17
+    name: str = "default_15"
+    base_width: int = 15
     num_hats: int = 3
-    hat_setup: str = "symmetric_center_race"
+    hat_setup: str = "symmetric_tiered"
     allow_double_free_hat_win: bool = True
     first_player: int | None = 0  # 0=ORANGE, 1=PINK, None=random coin flip
     seed: int | None = None
@@ -68,6 +68,14 @@ class GameConfig:
 
 
 CONFIG_PRESETS: dict[str, GameConfig] = {
+    "default_15": GameConfig(
+        name="default_15",
+        base_width=15,
+        num_hats=3,
+        hat_setup="symmetric_tiered",
+        allow_double_free_hat_win=True,
+        first_player=None,
+    ),
     "original_15": GameConfig(
         name="original_15",
         base_width=15,
@@ -86,6 +94,14 @@ CONFIG_PRESETS: dict[str, GameConfig] = {
     ),
     "proposed_17": GameConfig(
         name="proposed_17",
+        base_width=17,
+        num_hats=3,
+        hat_setup="symmetric_tiered",
+        allow_double_free_hat_win=True,
+        first_player=None,
+    ),
+    "proposed_17_center_race": GameConfig(
+        name="proposed_17_center_race",
         base_width=17,
         num_hats=3,
         hat_setup="symmetric_center_race",

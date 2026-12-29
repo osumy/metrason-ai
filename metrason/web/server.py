@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -88,7 +89,8 @@ class _SessionState:
 
     def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.preset: str = "proposed_17" if "proposed_17" in CONFIG_PRESETS else next(iter(CONFIG_PRESETS.keys()))
+        self.preset: str = "default_15" if "default_15" in CONFIG_PRESETS else next(iter(CONFIG_PRESETS.keys()))
+        self.base_width: int = int(CONFIG_PRESETS[self.preset].base_width)
         self.game: MetrasonGame = MetrasonGame(CONFIG_PRESETS[self.preset])
         self.state: Any = self.game.initial_state()
         self.human_side: str = "orange"  # "orange", "pink", or "none" (AI vs AI)
@@ -107,6 +109,8 @@ class _SessionState:
     def _is_human_turn(self) -> bool:
         if self.human_side == "none" or self.game.is_terminal(self.state):
             return False
+        if self.human_side == "both":
+            return True
         return _player_str(self.game.to_move(self.state)) == self.human_side
 
     def serialize(self) -> Dict[str, Any]:
@@ -128,6 +132,7 @@ class _SessionState:
 
         return {
             "preset": self.preset,
+            "base_width": self.base_width,
             "human_side": self.human_side,
             "ai_type": self.ai_type,
             "depth": self.depth,
@@ -153,7 +158,16 @@ class _SessionState:
             self.depth = max(1, min(int(payload.get("depth", 2)), 4))
             self.seed = int(payload.get("seed", 42))
 
-            self.game = MetrasonGame(CONFIG_PRESETS[self.preset])
+            base_cfg = CONFIG_PRESETS[self.preset]
+            raw_bw = payload.get("base_width")
+            if raw_bw is not None:
+                bw = max(7, min(int(raw_bw), 22))
+                cfg = dataclasses.replace(base_cfg, base_width=bw, target_row=None)
+            else:
+                cfg = base_cfg
+            self.base_width = int(cfg.base_width)
+
+            self.game = MetrasonGame(cfg)
             self.state = self.game.initial_state(seed=self.seed)
             self.ply = 0
             self.move_log = []

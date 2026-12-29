@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **20**
+> Exported turns: **27**
 
 ---
 
@@ -230,5 +230,63 @@ Good catch on the live visual check — it caught two things right away:
 2. An old server process (`PID 15028`) was still listening on port `8765`, serving pre-fix fixed `row=4` responses (killed and restarted fresh).
 
 The live API now confirms randomized symmetric openings across seeds: `[(2, 7), (2, 7), (4, 6), (6, 5), (6, 5), (8, 4)]`, and the Sound on/off toggle passed cleanly. Waiting on one final browser screenshot of the settled folded-newspaper hats before pushing the update to GitHub.
+
+---
+
+## Turn 21 — Assistant (Aria)
+
+Pushing the updated folded-newspaper hats, randomized symmetric openings, scatter animation, sound toggle feedback, regenerated GIF, and updated docs to `osumy/metrason-ai`.
+
+---
+
+## Turn 22 — Assistant (Aria)
+
+هر سه مورد بررسی و اصلاح شدند، روی `http://127.0.0.1:8765/` زنده تست و به‌صورت تصویری تأیید شدند و روی گیت‌هاب پوش شدند (`740abd4`):
+
+1. **بررسی دمو و تصادفی‌سازی متقارن جای کلاه‌ها:**
+   - دمو اصلی (`play.tyact.com/Metrason/v1/102`) بررسی شد: در هر رفرش، ۳ کلاه کاغذی ابتدا وسط پایین جمع می‌شوند و سپس به مختصات تصادفی در آسمان/حاشیه پخش می‌شوند.
+   - در [game.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/games/metrason/game.py) و [server.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/web/server.py) جای کلاه‌ها در حالت `symmetric_center_race` و `symmetric_tiered` طوری به‌روز شد که **در عین حفظ تقارن کامل چپ‌وراست**، در هر بازی جدید ردیف آن‌ها به‌صورت تصادفی تغییر کند (روی `W=17` بین ردیف‌های `{2, 4, 6, 8}` — روی API زنده هم `[(2,7), (4,6), (6,5), (8,4)]` تأیید شد).
+   - **انیمیشن پخش شدن کلاه‌ها** از وسط پایین به جای نهایی‌شان در شروع هر بازی جدید اضافه شد و تمام این جزئیات و مقایسه با دمو اصلی در [problem-statement.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/problem-statement.md) مستند شد.
+
+2. **بازطراحی کلاه‌های کاغذی واقعی:**
+   - کلاه‌ها در [index.html](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/web/static/index.html) و [render_gif.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/eval/render_gif.py) به‌شکل **کلاه بنایی کاغذی تاشده** بازطراحی شدند: لبه پهن برگشته با زاویه V وسط، خطوط راه‌راه عمودی روی تاج و افقی روی لبه، سایه‌روشن دولایه، گرادیان ملایم نور، زاویه شناوری طبیعی در آسمان و سایه تماس زیر هر کلاه (گیف [demo.gif](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/assets/demo.gif) هم با بازی ۴۶‌حرکتی جدید دوباره ساخته شد).
+
+3. **اصلاح دکمه صدا (`Sound on/off`):**
+   - آیکون بلندگو (وصل / ضربدر قطع)، استایل متمایز خط‌چین در حالت خاموش (`aria-pressed="false"`)، فراخوانی `audioCtx.resume()` روی کلیک کاربر و صدای تأیید کوتاه هنگام وصل/قطع اضافه شد تا واکنش دیداری و شنیداری فوری داشته باشد.
+
+4. **مستندات چت و گیت‌هاب:**
+   - [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) با ۲۰ نوبت واقعی به‌روزرسانی و روی https://github.com/osumy/metrason-ai پوش شد.
+
+الان اگر تب `http://127.0.0.1:8765/` را رفرش کنی، نسخه جدید را مستقیم می‌بینی و می‌توانی تستش کنی!
+
+---
+
+## Turn 23 — User
+
+اقا چرا روی یک خط هستن هر کدوم میتونن ائ ارتفاع متفاوتی باشن
+
+---
+
+## Turn 24 — Assistant (Aria)
+
+Updated `proposed_17` to default to randomized **tiered symmetric heights** (`|r_center - r_margin| >= 2`, randomly alternating between arches like `(8, 2)` and inverted-Vs like `(4, 8)` — verified across 10 seeds and all 27 tests passing), while keeping `proposed_17_center_race` (same-row double-hat bomb) and `original_15` (3 independent random heights) selectable in the drawer. Checking the live board on `http://127.0.0.1:8765/` now before pushing to GitHub.
+
+---
+
+## Turn 25 — User
+
+زمین رو بیا فیکس 15 تایی بگیریم البته قابل ست کردن هم بذاریم (یه اپشن بذاریم که بتونه بیشتر یا کمترش کنه قاعده رو)
+
+---
+
+## Turn 26 — User
+
+یه مودی هم بذار که بازی دو نفره باشه یعنی نفر دوم لزوما ai نباشه (یعنی یا ای آی در باربر بازیکن یا هردو بازیکن باشند) و حالت اصلی در برابر ای آی باشه ولی قابل ست کردن باشه
+
+---
+
+## Turn 27 — User
+
+وقتی کلاهی میره rest دیده نمیشه رو صفحه اینو یه طوری که به نظرت مناسب تره اصلاحش کن
 
 ---

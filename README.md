@@ -53,7 +53,7 @@ python -m scripts.demo --mode ab-vs-ab --depth 2
 ### Reproduce Training, Benchmarks, GIF & Tests
 
 ```bash
-python -m pytest -q                              # Run 27 unit & AST decoupling tests
+python -m pytest -q                              # Run 28 unit & AST decoupling tests
 python -m scripts.run_training --games 1600      # Generate data, train OLS/Ridge/MLP, export JSON
 python -m scripts.run_benchmarks                 # Run size, pruning, ablation & tournament suite
 python -m scripts.generate_demo_gif              # Regenerate assets/demo.gif from a real match
@@ -65,7 +65,7 @@ python -m scripts.generate_demo_gif              # Regenerate assets/demo.gif fr
 
 | Metric | Value |
 |---|---|
-| Test Suite | **27 / 27 passing** (AST decoupling, Tic-Tac-Toe optimality, all Metrason rules) |
+| Test Suite | **28 / 28 passing** (AST decoupling, Tic-Tac-Toe optimality, all Metrason rules) |
 | ML Dataset | **1,600 games · 45,650 samples · 20 antisymmetric features** (grouped split) |
 | Test R² / AUC | Heuristic `0.050 / 0.739` · OLS `0.205 / 0.769` · Ridge **`0.205 / 0.770`** · MLP `0.204 / 0.766` |
 | Pure-JSON Parity | `≤ 1.11e-15` max error vs `scikit-learn` across all 3 exported models |
@@ -94,12 +94,13 @@ metrason-ai/
 ├── results/           # benchmark_results.json & sample_game_replay.json
 ├── assets/            # demo.gif + publication-quality benchmark & ML charts
 ├── scripts/           # demo.py, run_training.py, run_benchmarks.py, generate_demo_gif.py, export_chat_transcript.py
-├── tests/             # 27 automated tests verifying decoupling, rules, search, ML & serialization
+├── tests/             # 28 automated tests verifying decoupling, rules, search, ML & serialization
 └── docs/
     ├── problem-statement.md    # Original (PDF + lecture) & proposed rules, parity math & termination proof
     ├── architecture.md         # Component diagram & decoupling guarantees
     ├── ml-eval-design.md       # Features, grouped split, tuning, interpretability & distribution shift
     ├── performance-report.md   # Full empirical results, pruning proof & double-free-hat ablation
+    ├── run-guide.md            # Quick installation & one-line run commands
     └── chat-transcript.md      # Exported vibe-coding session transcript
 ```
 

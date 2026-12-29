@@ -92,6 +92,6 @@ Every matchup alternates starting color 50/50 (Orange/Pink) to eliminate first-p
 
 ## 5. Verification Summary
 
-- **Automated tests**: `python -m pytest -q` → **27 passed** (decoupling AST check, Tic-Tac-Toe exact Alpha-Beta optimality, all Metrason rules, feature symmetry, JSON model loaders, Env legality & replay serialization).
+- **Automated tests**: `python -m pytest -q` → **28 passed** (decoupling AST check, Tic-Tac-Toe exact Alpha-Beta optimality, all Metrason rules including endgame reopen fallback, feature symmetry, JSON model loaders, Env legality & replay serialization).
 - **End-to-end CLI demo**: `python -m scripts.demo --mode ab-vs-greedy --depth 2 --seed 42` → Orange (`AlphaBeta-ridge(d=2)`) defeats Pink (`Greedy`) in 15 plies (`double_free_hat`), averaging `15.5` nodes, `13.4` cutoffs, and `2.81 ms` per move.
 - **ML numerical parity**: Pure-Python `LinearModelEval` matches `scikit-learn` within `1.11e-15` max absolute error across all 3 exported JSON models.

@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **41**
+> Exported turns: **44**
 
 ---
 
@@ -514,5 +514,36 @@ Waiting on the browser visual check of the animated `How to play` modal and the 
 ## Turn 41 — User
 
 تو حالتای پایانی یه حالت خاصی پیش میاد که مثلا فرض کن نارنجی دو تا کلاه داره و صورتی که بازی دستش میاد هیچ حالت حرکت کردنی نداره الان بازی تموم میشه چون نارنجی توانایی برداشتن کلاه نداره ولی میخوام حالتی باشه که  دوباره نوبت به صورتی برسه و بهش این حق رو بده که کلاهش رو برداره یا pass کنه شاید اگر انتخاب کنه بازی ادامه پیدا کنه در این حالت
+
+---
+
+## Turn 42 — Assistant (Aria)
+
+All **28 unit tests passed** (including the new `test_endgame_returns_turn_to_trailing_player_with_wall_hat`). Pushing the update to GitHub now and then I'll restart the live server on port `8765`.
+
+---
+
+## Turn 43 — Assistant (Aria)
+
+این حالت پایانی اضافه، تست و روی گیت‌هاب پوش شد (`be370e1`) و سرور زنده روی `http://127.0.0.1:8765/` ری‌استارت شد:
+
+### چه تغییری کرد؟ (`_finalize_turn_state` در [game.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/metrason/games/metrason/game.py))
+وقتی بعد از یک حرکت دیگر **هیچ جای قانونی برای آجر گذاشتن** باقی نمانده باشد:
+1. ابتدا بررسی می‌شود آیا بازیکن بعدی (`nxt`) **عقب/مساوی است** و **کلاهی روی دیوار دارد** یا نه → اگر بله، مثل قبل نوبت به او می‌رسد تا بین **`PICKUP_HAT`** و **`PASS`** انتخاب کند.
+2. **حالت جدید (Endgame Reopen Fallback):** اگر بازیکن بعدی نتوانست دیوار را باز کند (مثلاً کلاهی روی دیوار نداشت یا خودش جلو بود)، قبل از پایان دادن بازی بررسی می‌شود آیا **بازیکن دیگر (`mover`)** عقب/مساوی است و هنوز **کلاهی روی دیوار دارد** یا نه → اگر بله، **نوبت دوباره به همان بازیکن برمی‌گردد** تا بتواند کلاهش را بردارد (به `rest` ببرد و دیوار را باز کند) یا **`PASS`** بدهد!
+3. فقط وقتی هیچ بازیکنِ عقب یا مساوی کلاهی روی دیوار نداشته باشد، بازی با نتیجه ردیف بالاترین آجر تمام می‌شود.
+
+> همچنین به دلیل اینکه برداشتن کلاه همچنان `wall_hats` را دقیقاً ۱ واحد کم می‌کند و `PASS` بازی را فوراً می‌بندد، اثبات **پایان‌پذیری و نبودِ دور** کاملاً معتبر می‌ماند.
+
+### تست و مستندات
+- تست اختصاصی `test_endgame_returns_turn_to_trailing_player_with_wall_hat` در [test_metrason_rules.py](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/tests/test_metrason_rules.py) اضافه شد (**۲۸/۲۸ تست موفق**).
+- قاعده جدید در [problem-statement.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/problem-statement.md) و [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) (۴۱ نوبت) ثبت و روی https://github.com/osumy/metrason-ai پوش شد.
+
+---
+
+## Turn 44 — User
+
+خب من فکر میکنم پروژه تموم باشه میخوام یه بررسی نهایی انجام بدی و چت با ai رو هم که ازمون خواستن اپدیت کنی به نظرت الان آماده تحویل هستیم؟
+میشه فایل مستندات رو مشخص کنی واسم و یه متن فارسی بدی که بذارم داخل سایت بگم که راهنمای فنی مثلا این فایله و آدرسش اینجاست و فایل فلان فلانه و راهنمای اجرای بازی رو هم بیاریم تو یه فایلی و خلاصه و تک خطی موقع تحویل هم بگیم
 
 ---

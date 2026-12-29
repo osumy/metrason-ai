@@ -1,0 +1,282 @@
+{
+  "config_name": "proposed_17",
+  "dataset": {
+    "config_name": "proposed_17",
+    "width": 17,
+    "num_games": 1600,
+    "num_samples": 45650,
+    "num_features": 20,
+    "feature_names": [
+      "max_height_diff",
+      "top_row_share_diff",
+      "top_row_sole_owner",
+      "owned_hats_diff",
+      "wall_hats_diff",
+      "reserve_hats_diff",
+      "brick_count_diff",
+      "center_brick_diff",
+      "progress_ratio",
+      "free_hats_remaining",
+      "double_threat_immediate_p",
+      "double_threat_immediate_opp",
+      "hat_win_progress_p",
+      "hat_win_progress_opp",
+      "upper_brick_diff",
+      "is_to_move",
+      "parity_advantage",
+      "margin_hat_threat_p",
+      "margin_hat_threat_opp",
+      "blocked_support_diff"
+    ],
+    "sample_every": 2,
+    "seed": 42,
+    "mix": {
+      "random_vs_random": 0.3,
+      "random_vs_greedy": 0.35,
+      "greedy_vs_greedy": 0.25,
+      "greedy_eps_vs_greedy_eps": 0.1
+    },
+    "matchup_counts": {
+      "random_vs_random": 497,
+      "random_vs_greedy": 536,
+      "greedy_vs_greedy": 395,
+      "greedy_eps_vs_greedy_eps": 172
+    },
+    "outcome_counts": {
+      "p0_win": 727,
+      "p1_win": 713,
+      "draw": 160
+    },
+    "termination_reasons": {
+      "double_free_hat": 941,
+      "pass_highest_row": 113,
+      "highest_row": 281,
+      "pass_draw": 153,
+      "all_hats": 105,
+      "draw_highest_row": 7
+    },
+    "elapsed_seconds": 25.13
+  },
+  "splits": {
+    "train_samples": 32315,
+    "val_samples": 6675,
+    "test_samples": 6660,
+    "train_games": 1120,
+    "val_games": 240,
+    "test_games": 240
+  },
+  "models": {
+    "heuristic_proxy": {
+      "test": {
+        "r2": 0.04992,
+        "mae": 0.71618,
+        "rmse": 0.87024,
+        "sign_accuracy": 0.6575,
+        "auc": 0.73908
+      }
+    },
+    "linear_ols": {
+      "val": {
+        "r2": 0.11594,
+        "mae": 0.72039,
+        "rmse": 0.82435,
+        "sign_accuracy": 0.60435,
+        "auc": 0.68259
+      },
+      "test": {
+        "r2": 0.20535,
+        "mae": 0.69967,
+        "rmse": 0.79588,
+        "sign_accuracy": 0.65863,
+        "auc": 0.76869
+      }
+    },
+    "ridge": {
+      "best_alpha": 1000.0,
+      "alpha_tuning": {
+        "1.0": {
+          "r2": 0.11595,
+          "mae": 0.72038,
+          "rmse": 0.82434,
+          "sign_accuracy": 0.60415,
+          "auc": 0.6826
+        },
+        "3.16": {
+          "r2": 0.11596,
+          "mae": 0.72038,
+          "rmse": 0.82433,
+          "sign_accuracy": 0.60415,
+          "auc": 0.68261
+        },
+        "10.0": {
+          "r2": 0.11601,
+          "mae": 0.72037,
+          "rmse": 0.82431,
+          "sign_accuracy": 0.60435,
+          "auc": 0.68268
+        },
+        "31.62": {
+          "r2": 0.11616,
+          "mae": 0.72033,
+          "rmse": 0.82424,
+          "sign_accuracy": 0.60396,
+          "auc": 0.68277
+        },
+        "100.0": {
+          "r2": 0.11653,
+          "mae": 0.72024,
+          "rmse": 0.82407,
+          "sign_accuracy": 0.60474,
+          "auc": 0.68321
+        },
+        "316.23": {
+          "r2": 0.11717,
+          "mae": 0.72022,
+          "rmse": 0.82377,
+          "sign_accuracy": 0.60435,
+          "auc": 0.68396
+        },
+        "1000.0": {
+          "r2": 0.11762,
+          "mae": 0.72089,
+          "rmse": 0.82356,
+          "sign_accuracy": 0.6092,
+          "auc": 0.68475
+        },
+        "3162.28": {
+          "r2": 0.11667,
+          "mae": 0.72382,
+          "rmse": 0.82401,
+          "sign_accuracy": 0.6158,
+          "auc": 0.68542
+        },
+        "10000.0": {
+          "r2": 0.1115,
+          "mae": 0.73104,
+          "rmse": 0.82641,
+          "sign_accuracy": 0.62027,
+          "auc": 0.68468
+        }
+      },
+      "val": {
+        "r2": 0.11762,
+        "mae": 0.72089,
+        "rmse": 0.82356,
+        "sign_accuracy": 0.6092,
+        "auc": 0.68475
+      },
+      "test": {
+        "r2": 0.20491,
+        "mae": 0.7018,
+        "rmse": 0.7961,
+        "sign_accuracy": 0.66089,
+        "auc": 0.76964
+      }
+    },
+    "mlp": {
+      "hidden_layer_sizes": [
+        32,
+        16
+      ],
+      "activation": "tanh",
+      "n_iter": 82,
+      "val": {
+        "r2": 0.0988,
+        "mae": 0.70603,
+        "rmse": 0.8323,
+        "sign_accuracy": 0.63036,
+        "auc": 0.69245
+      },
+      "test": {
+        "r2": 0.20398,
+        "mae": 0.67784,
+        "rmse": 0.79656,
+        "sign_accuracy": 0.67784,
+        "auc": 0.76594
+      }
+    },
+    "ols_height_margin_target": {
+      "test_on_margin": {
+        "r2": 1.0,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "sign_accuracy": 0.0,
+        "auc": 0.5
+      }
+    }
+  },
+  "top_positive_weights": [
+    {
+      "feature": "center_brick_diff",
+      "weight": 0.20771
+    },
+    {
+      "feature": "upper_brick_diff",
+      "weight": 0.10658
+    },
+    {
+      "feature": "top_row_share_diff",
+      "weight": 0.06849
+    },
+    {
+      "feature": "max_height_diff",
+      "weight": 0.06559
+    },
+    {
+      "feature": "double_threat_immediate_p",
+      "weight": 0.04997
+    },
+    {
+      "feature": "owned_hats_diff",
+      "weight": 0.02947
+    },
+    {
+      "feature": "wall_hats_diff",
+      "weight": 0.02124
+    },
+    {
+      "feature": "reserve_hats_diff",
+      "weight": 0.01489
+    }
+  ],
+  "top_negative_weights": [
+    {
+      "feature": "brick_count_diff",
+      "weight": -0.07264
+    },
+    {
+      "feature": "top_row_sole_owner",
+      "weight": -0.04815
+    },
+    {
+      "feature": "progress_ratio",
+      "weight": -0.01824
+    },
+    {
+      "feature": "blocked_support_diff",
+      "weight": -0.01585
+    },
+    {
+      "feature": "free_hats_remaining",
+      "weight": -0.01579
+    },
+    {
+      "feature": "parity_advantage",
+      "weight": -0.01554
+    },
+    {
+      "feature": "hat_win_progress_opp",
+      "weight": -0.01178
+    },
+    {
+      "feature": "hat_win_progress_p",
+      "weight": -0.00435
+    }
+  ],
+  "artifacts": {
+    "linear_model": "C:\\Users\\amira\\Desktop\\ai\\vibe code\\4\\metrason-ai\\models\\linear_eval_v1.json",
+    "ridge_model": "C:\\Users\\amira\\Desktop\\ai\\vibe code\\4\\metrason-ai\\models\\ridge_eval_v1.json",
+    "mlp_model": "C:\\Users\\amira\\Desktop\\ai\\vibe code\\4\\metrason-ai\\models\\mlp_eval_v1.json",
+    "chart": "C:\\Users\\amira\\Desktop\\ai\\vibe code\\4\\metrason-ai\\assets\\eval_model_comparison.png"
+  }
+}

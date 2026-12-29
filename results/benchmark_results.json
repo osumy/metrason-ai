@@ -1,0 +1,569 @@
+{
+  "seed": 42,
+  "elapsed_seconds": 14.76,
+  "board_size_analysis": [
+    {
+      "width": 5,
+      "total_bricks": 15,
+      "parity": "odd",
+      "last_brick_player": "P1 (Orange)",
+      "initial_branching": 5,
+      "avg_midgame_branching": 2.45,
+      "avg_plies": 11.5,
+      "p1_win_rate": 0.188,
+      "p2_win_rate": 0.312,
+      "draw_rate": 0.5,
+      "samples": 16
+    },
+    {
+      "width": 7,
+      "total_bricks": 28,
+      "parity": "even",
+      "last_brick_player": "P2 (Pink)",
+      "initial_branching": 7,
+      "avg_midgame_branching": 3.59,
+      "avg_plies": 17.69,
+      "p1_win_rate": 0.125,
+      "p2_win_rate": 0.625,
+      "draw_rate": 0.25,
+      "samples": 16
+    },
+    {
+      "width": 13,
+      "total_bricks": 91,
+      "parity": "odd",
+      "last_brick_player": "P1 (Orange)",
+      "initial_branching": 13,
+      "avg_midgame_branching": 6.48,
+      "avg_plies": 61.38,
+      "p1_win_rate": 0.375,
+      "p2_win_rate": 0.438,
+      "draw_rate": 0.188,
+      "samples": 16
+    },
+    {
+      "width": 15,
+      "total_bricks": 120,
+      "parity": "even",
+      "last_brick_player": "P2 (Pink)",
+      "initial_branching": 15,
+      "avg_midgame_branching": 7.56,
+      "avg_plies": 76.19,
+      "p1_win_rate": 0.562,
+      "p2_win_rate": 0.438,
+      "draw_rate": 0.0,
+      "samples": 16
+    },
+    {
+      "width": 17,
+      "total_bricks": 153,
+      "parity": "odd",
+      "last_brick_player": "P1 (Orange)",
+      "initial_branching": 17,
+      "avg_midgame_branching": 8.19,
+      "avg_plies": 110.44,
+      "p1_win_rate": 0.438,
+      "p2_win_rate": 0.312,
+      "draw_rate": 0.25,
+      "samples": 16
+    },
+    {
+      "width": 18,
+      "total_bricks": 171,
+      "parity": "odd",
+      "last_brick_player": "P1 (Orange)",
+      "initial_branching": 18,
+      "avg_midgame_branching": 8.42,
+      "avg_plies": 119.19,
+      "p1_win_rate": 0.5,
+      "p2_win_rate": 0.438,
+      "draw_rate": 0.062,
+      "samples": 16
+    },
+    {
+      "width": 19,
+      "total_bricks": 190,
+      "parity": "even",
+      "last_brick_player": "P2 (Pink)",
+      "initial_branching": 19,
+      "avg_midgame_branching": 9.62,
+      "avg_plies": 123.12,
+      "p1_win_rate": 0.375,
+      "p2_win_rate": 0.5,
+      "draw_rate": 0.125,
+      "samples": 16
+    },
+    {
+      "width": 20,
+      "total_bricks": 210,
+      "parity": "even",
+      "last_brick_player": "P2 (Pink)",
+      "initial_branching": 20,
+      "avg_midgame_branching": 9.12,
+      "avg_plies": 162.69,
+      "p1_win_rate": 0.438,
+      "p2_win_rate": 0.375,
+      "draw_rate": 0.188,
+      "samples": 16
+    }
+  ],
+  "pruning_comparison": {
+    "tiny_5_exact": {
+      "all_values_match": true,
+      "num_states": 4,
+      "totals": {
+        "minimax": {
+          "nodes": 96,
+          "time_s": 0.0023
+        },
+        "alphabeta": {
+          "nodes": 65,
+          "prunes": 27,
+          "time_s": 0.0017
+        },
+        "alphabeta_ordered": {
+          "nodes": 57,
+          "prunes": 23,
+          "time_s": 0.0016
+        }
+      },
+      "states": [
+        {
+          "state_idx": 0,
+          "values_match": true,
+          "minimax_value": -1.0,
+          "alphabeta_value": -1.0,
+          "alphabeta_ordered_value": -1.0,
+          "minimax_nodes": 34,
+          "alphabeta_nodes": 25,
+          "alphabeta_ordered_nodes": 18,
+          "alphabeta_prunes": 11,
+          "alphabeta_ordered_prunes": 7
+        },
+        {
+          "state_idx": 1,
+          "values_match": true,
+          "minimax_value": 1.0,
+          "alphabeta_value": 1.0,
+          "alphabeta_ordered_value": 1.0,
+          "minimax_nodes": 5,
+          "alphabeta_nodes": 5,
+          "alphabeta_ordered_nodes": 5,
+          "alphabeta_prunes": 1,
+          "alphabeta_ordered_prunes": 1
+        },
+        {
+          "state_idx": 2,
+          "values_match": true,
+          "minimax_value": -1.0,
+          "alphabeta_value": -1.0,
+          "alphabeta_ordered_value": -1.0,
+          "minimax_nodes": 52,
+          "alphabeta_nodes": 30,
+          "alphabeta_ordered_nodes": 29,
+          "alphabeta_prunes": 14,
+          "alphabeta_ordered_prunes": 14
+        },
+        {
+          "state_idx": 3,
+          "values_match": true,
+          "minimax_value": 1.0,
+          "alphabeta_value": 1.0,
+          "alphabeta_ordered_value": 1.0,
+          "minimax_nodes": 5,
+          "alphabeta_nodes": 5,
+          "alphabeta_ordered_nodes": 5,
+          "alphabeta_prunes": 1,
+          "alphabeta_ordered_prunes": 1
+        }
+      ]
+    },
+    "proposed_17_depth_limited": [
+      {
+        "depth": 1,
+        "num_states": 5,
+        "values_match": true,
+        "minimax_avg_nodes": 1.0,
+        "alphabeta_avg_nodes": 1.0,
+        "alphabeta_ordered_avg_nodes": 1.0,
+        "alphabeta_avg_prunes": 0.0,
+        "alphabeta_ordered_avg_prunes": 0.0,
+        "minimax_avg_ms": 0.91,
+        "alphabeta_avg_ms": 0.94,
+        "alphabeta_ordered_avg_ms": 0.96,
+        "node_speedup_ab": 1.0,
+        "node_speedup_ordered": 1.0
+      },
+      {
+        "depth": 2,
+        "num_states": 5,
+        "values_match": true,
+        "minimax_avg_nodes": 11.6,
+        "alphabeta_avg_nodes": 11.6,
+        "alphabeta_ordered_avg_nodes": 11.6,
+        "alphabeta_avg_prunes": 5.8,
+        "alphabeta_ordered_avg_prunes": 9.4,
+        "minimax_avg_ms": 9.96,
+        "alphabeta_avg_ms": 9.53,
+        "alphabeta_ordered_avg_ms": 2.63,
+        "node_speedup_ab": 1.0,
+        "node_speedup_ordered": 1.0
+      },
+      {
+        "depth": 3,
+        "num_states": 3,
+        "values_match": true,
+        "minimax_avg_nodes": 138.0,
+        "alphabeta_avg_nodes": 127.7,
+        "alphabeta_ordered_avg_nodes": 41.7,
+        "alphabeta_avg_prunes": 77.0,
+        "alphabeta_ordered_avg_prunes": 25.3,
+        "minimax_avg_ms": 130.3,
+        "alphabeta_avg_ms": 104.13,
+        "alphabeta_ordered_avg_ms": 16.5,
+        "node_speedup_ab": 1.08,
+        "node_speedup_ordered": 3.31
+      }
+    ]
+  },
+  "variant_ablation": {
+    "original_15": {
+      "width": 15,
+      "allow_double_free_hat_win": false,
+      "greedy_vs_random": {
+        "num_games": 24,
+        "a_wins": 20,
+        "b_wins": 0,
+        "draws": 4,
+        "a_win_rate": 0.833,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.167,
+        "avg_plies": 83.67,
+        "a_avg_move_ms": 0.221,
+        "b_avg_move_ms": 0.034,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "all_hats": 6,
+          "highest_row": 13,
+          "pass_draw": 3,
+          "draw_highest_row": 1,
+          "pass_highest_row": 1
+        }
+      },
+      "greedy_vs_greedy": {
+        "num_games": 24,
+        "a_wins": 4,
+        "b_wins": 2,
+        "draws": 18,
+        "a_win_rate": 0.167,
+        "b_win_rate": 0.083,
+        "draw_rate": 0.75,
+        "avg_plies": 91.75,
+        "a_avg_move_ms": 0.213,
+        "b_avg_move_ms": 0.204,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "highest_row": 4,
+          "pass_draw": 18,
+          "pass_highest_row": 1,
+          "all_hats": 1
+        }
+      }
+    },
+    "proposed_17": {
+      "width": 17,
+      "allow_double_free_hat_win": true,
+      "greedy_vs_random": {
+        "num_games": 24,
+        "a_wins": 23,
+        "b_wins": 0,
+        "draws": 1,
+        "a_win_rate": 0.958,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.042,
+        "avg_plies": 56.67,
+        "a_avg_move_ms": 0.305,
+        "b_avg_move_ms": 0.038,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "highest_row": 6,
+          "all_hats": 3,
+          "double_free_hat": 14,
+          "pass_draw": 1
+        }
+      },
+      "greedy_vs_greedy": {
+        "num_games": 24,
+        "a_wins": 14,
+        "b_wins": 9,
+        "draws": 1,
+        "a_win_rate": 0.583,
+        "b_win_rate": 0.375,
+        "draw_rate": 0.042,
+        "avg_plies": 19.75,
+        "a_avg_move_ms": 0.385,
+        "b_avg_move_ms": 0.378,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 23,
+          "pass_draw": 1
+        }
+      }
+    },
+    "proposed_17_tiered": {
+      "width": 17,
+      "allow_double_free_hat_win": false,
+      "greedy_vs_random": {
+        "num_games": 24,
+        "a_wins": 23,
+        "b_wins": 0,
+        "draws": 1,
+        "a_win_rate": 0.958,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.042,
+        "avg_plies": 98.42,
+        "a_avg_move_ms": 0.269,
+        "b_avg_move_ms": 0.034,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "highest_row": 21,
+          "all_hats": 2,
+          "pass_draw": 1
+        }
+      },
+      "greedy_vs_greedy": {
+        "num_games": 24,
+        "a_wins": 4,
+        "b_wins": 6,
+        "draws": 14,
+        "a_win_rate": 0.167,
+        "b_win_rate": 0.25,
+        "draw_rate": 0.583,
+        "avg_plies": 118.92,
+        "a_avg_move_ms": 0.203,
+        "b_avg_move_ms": 0.204,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "all_hats": 1,
+          "pass_draw": 14,
+          "highest_row": 8,
+          "pass_highest_row": 1
+        }
+      }
+    },
+    "proposed_18": {
+      "width": 18,
+      "allow_double_free_hat_win": true,
+      "greedy_vs_random": {
+        "num_games": 24,
+        "a_wins": 20,
+        "b_wins": 1,
+        "draws": 3,
+        "a_win_rate": 0.833,
+        "b_win_rate": 0.042,
+        "draw_rate": 0.125,
+        "avg_plies": 72.33,
+        "a_avg_move_ms": 0.316,
+        "b_avg_move_ms": 0.04,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "all_hats": 6,
+          "pass_draw": 3,
+          "double_free_hat": 12,
+          "highest_row": 3
+        }
+      },
+      "greedy_vs_greedy": {
+        "num_games": 24,
+        "a_wins": 9,
+        "b_wins": 12,
+        "draws": 3,
+        "a_win_rate": 0.375,
+        "b_win_rate": 0.5,
+        "draw_rate": 0.125,
+        "avg_plies": 35.25,
+        "a_avg_move_ms": 0.357,
+        "b_avg_move_ms": 0.375,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 21,
+          "pass_draw": 3
+        }
+      }
+    }
+  },
+  "tournament": [
+    {
+      "label": "Greedy vs Random",
+      "result": {
+        "num_games": 16,
+        "a_wins": 15,
+        "b_wins": 1,
+        "draws": 0,
+        "a_win_rate": 0.938,
+        "b_win_rate": 0.062,
+        "draw_rate": 0.0,
+        "avg_plies": 36.38,
+        "a_avg_move_ms": 0.363,
+        "b_avg_move_ms": 0.039,
+        "a_avg_nodes": 0.0,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 13,
+          "highest_row": 3
+        }
+      }
+    },
+    {
+      "label": "AB-Heuristic (d=2) vs Random",
+      "result": {
+        "num_games": 8,
+        "a_wins": 8,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 74.5,
+        "a_avg_move_ms": 3.112,
+        "b_avg_move_ms": 0.033,
+        "a_avg_nodes": 9.7,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 1,
+          "highest_row": 3,
+          "all_hats": 4
+        }
+      }
+    },
+    {
+      "label": "AB-Heuristic (d=2) vs Greedy",
+      "result": {
+        "num_games": 16,
+        "a_wins": 16,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 15.56,
+        "a_avg_move_ms": 3.443,
+        "b_avg_move_ms": 0.417,
+        "a_avg_nodes": 15.3,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 16
+        }
+      }
+    },
+    {
+      "label": "AB-Linear (d=2) vs Greedy",
+      "result": {
+        "num_games": 16,
+        "a_wins": 16,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 15.62,
+        "a_avg_move_ms": 3.8,
+        "b_avg_move_ms": 0.428,
+        "a_avg_nodes": 15.3,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 16
+        }
+      }
+    },
+    {
+      "label": "AB-Ridge (d=2) vs Greedy",
+      "result": {
+        "num_games": 16,
+        "a_wins": 16,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 15.5,
+        "a_avg_move_ms": 4.322,
+        "b_avg_move_ms": 0.509,
+        "a_avg_nodes": 15.3,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 16
+        }
+      }
+    },
+    {
+      "label": "AB-Ridge (d=2) vs AB-Heuristic (d=2)",
+      "result": {
+        "num_games": 8,
+        "a_wins": 0,
+        "b_wins": 5,
+        "draws": 3,
+        "a_win_rate": 0.0,
+        "b_win_rate": 0.625,
+        "draw_rate": 0.375,
+        "avg_plies": 116.12,
+        "a_avg_move_ms": 3.802,
+        "b_avg_move_ms": 4.003,
+        "a_avg_nodes": 8.6,
+        "b_avg_nodes": 9.1,
+        "termination_reasons": {
+          "highest_row": 5,
+          "pass_draw": 3
+        }
+      }
+    },
+    {
+      "label": "AB-MLP (d=2) vs Greedy",
+      "result": {
+        "num_games": 16,
+        "a_wins": 16,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 16.38,
+        "a_avg_move_ms": 11.439,
+        "b_avg_move_ms": 0.421,
+        "a_avg_nodes": 14.4,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 16
+        }
+      }
+    },
+    {
+      "label": "AB-Ordered (d=3) vs Greedy",
+      "result": {
+        "num_games": 6,
+        "a_wins": 6,
+        "b_wins": 0,
+        "draws": 0,
+        "a_win_rate": 1.0,
+        "b_win_rate": 0.0,
+        "draw_rate": 0.0,
+        "avg_plies": 15.67,
+        "a_avg_move_ms": 23.474,
+        "b_avg_move_ms": 0.443,
+        "a_avg_nodes": 47.5,
+        "b_avg_nodes": 0.0,
+        "termination_reasons": {
+          "double_free_hat": 6
+        }
+      }
+    }
+  ]
+}

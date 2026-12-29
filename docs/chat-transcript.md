@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **37**
+> Exported turns: **39**
 
 ---
 
@@ -464,5 +464,37 @@ All live API checks passed cleanly:
 - **All 3 on same row (`symmetric_center_race`, `AI vs AI`, `W=17`)**: `[(8), (8), (8)]`
 
 Waiting on the browser visual check of the animated `How to play` modal and the clean `Settings` drawer before pushing to GitHub.
+
+---
+
+## Turn 38 — Assistant (Aria)
+
+همه موارد دقیقاً همان‌طور که خواستی پیاده، زنده تست و به‌صورت تصویری تأیید شدند و روی گیت‌هاب پوش شدند (`77338ac`):
+
+1. **حذف کامل منوی پریست‌ها و پیش‌فرض دقیق PDF:**
+   - بازی اکنون با **تنظیمات استاندارد `Metrason.pdf`** باز می‌شود: قاعده **`15`**، **۳ کلاه کاملاً تصادفی** با ارتفاع مستقل (`All 3 random (PDF default)`)، قاعده **`Double free-hat win` خاموش** (PDF §5.3) و **شروع‌کننده تصادفی** (قرعه).
+2. **تنظیمات مستقل و تمیز در کشوی `Settings` (به‌جای `Match & notes`):**
+   - **`Game mode`** (جدا از رنگ!): `Play vs AI` / `Two players (Human vs Human)` / `Watch AI vs AI`
+   - **`Your color`:** `Orange` / `Pink` *(فقط وقتی در حالت `Play vs AI` هستی نشان داده می‌شود)*
+   - **`AI model`:** انتخاب دقیق مدل (`Alpha-Beta · Ridge ML`, `Linear ML`, `MLP (32,16)`, `Heuristic`, `Greedy`, `Random`) همراه با **کارت توضیح فنی** هر مدل *(در حالت دونفره خودکار مخفی می‌شود)*
+   - **`Search depth`:** `1` تا `3` *(فقط برای مدل‌های Alpha-Beta)*
+   - **`Base width`:** اسلایدر `7` تا `22` (پیش‌فرض **`15`**)
+   - **`Hat placement`:** `All 3 random (PDF default)` / `Two on same row (symmetric)` / `All 3 on same row (symmetric)`
+   - **`First player`:** `Random coin flip` / `Orange` / `Pink`
+   - **`Double free-hat win`:** چک‌باکس خاموش/روشن با توضیح دقیق
+   - پایین کشو فقط **Last search telemetry** و **Move ledger** مانده است.
+3. **جداسازی راهنما و افزودن راهنمای شماتیک انیمیشنی (`How to play`):**
+   - دکمه **`How to play`** کنار **`Settings`** در نوار بالا قرار گرفت.
+   - در **اولین ورود کاربر**، یک کادر راهنمای ۴‌مرحله‌ای (`Back` / `Next` / `Skip` / `Start playing` + نقطه‌های پیشرفت) با **انیمیشن‌های SVG ظریف** (ریزش آجر، تصاحب کلاه، بلاک کردن و انتقال به سکوی `rest`، پایان بازی) خودکار باز می‌شود و بعداً در `localStorage` ذخیره می‌شود تا مزاحم دست‌های بعدی نشود (ولی هر زمان از **`How to play`** قابل باز شدن است).
+4. **به‌روزرسانی مستندات و گیت‌هاب:**
+   - [problem-statement.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/problem-statement.md)، [README.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/README.md) و [chat-transcript.md](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/docs/chat-transcript.md) (۳۷ نوبت واقعی) به‌روز و روی https://github.com/osumy/metrason-ai پوش شدند.
+
+الان تب `http://127.0.0.1:8765/` را رفرش کن و اگر راهنما را یک‌بار دیدی و می‌خواهی دوباره ببینی، روی دکمه **`How to play`** در بالا راست کلیک کن!
+
+---
+
+## Turn 39 — User
+
+جای پی دی اف دیفالت بنویس دیفالت
 
 ---

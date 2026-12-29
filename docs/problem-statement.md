@@ -67,7 +67,14 @@ Every modification proposed for this project is configurable via `GameConfig` (`
 
 ### 2.1 Configurable Board Size: Default `W = 15` (Analysis of `13` to `20`)
 
-The playable default is **`W = 15`** (`default_15`, `T(15) = 120` brick slots, matching `Metrason.pdf`), and the base width is **fully configurable** at runtime — via `GameConfig(base_width=...)`, the CLI `--base-width` flag, or the **Pyramid base width (`7–22`)** slider in the web UI. We also benchmark `W = 17`–`20` (`proposed_17`–`proposed_20`) to study scaling inside the professor's recommended range:
+The playable default follows the exact **`Metrason.pdf`** specification:
+- **Base width**: **`W = 15`** (`T(15) = 120` bricks), configurable at runtime from `7` to `22` in the **Settings** drawer or via `--base-width` in CLI.
+- **Initial hat layout**: **`random`** (all 3 free hats placed at independent random heights inside the pyramid or margins), with optional symmetric modes: **`symmetric_tiered`** (two margin hats share a row, center hat offset by ≥ 2 rows) and **`symmetric_center_race`** (all 3 share one row).
+- **Double free-hat capture win**: **OFF by default** (exact PDF §5.3: only the inside hat is captured; margin hat remains free), with a toggle in **Settings** to enable the proposed instant-win variant.
+- **Starting player**: **Random coin flip** by default (configurable to Orange or Pink).
+- **Game modes**: **Play vs AI** (default, with separate color choice and AI model selector: Alpha-Beta with Ridge/Linear/MLP/Heuristic eval, Greedy, or Random), **Two players** (local Human vs Human), and **AI vs AI**.
+
+We also benchmark `W = 17`–`20` (`proposed_17`–`proposed_20`) to analyze scaling inside the professor's recommended range:
 
 | Base Width `W` | Total Bricks `T(W)` | Parity | Hatless Last-Brick Winner | Exact Center on Row 0? | Full-Game Feasibility |
 |---:|---:|---|---|---|---|

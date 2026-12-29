@@ -468,6 +468,177 @@
       opacity: 1;
     }
 
+    /* First-time animated schematic guide modal */
+    .guide-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 30, 0.36);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guide-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .guide-card {
+      width: min(460px, 94vw);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 22px 54px rgba(24, 34, 30, 0.24);
+      padding: 22px 24px 20px;
+      transform: translateY(8px);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .guide-backdrop.open .guide-card {
+      transform: translateY(0);
+    }
+
+    .guide-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .guide-head h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guide-visual {
+      width: 100%;
+      height: 158px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #cbe1f2 0%, #eaf3ee 68%, #6f9661 68%, #5b7e4f 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .guide-step h3 {
+      margin: 0 0 6px 0;
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .guide-step p {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .guide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .guide-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guide-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(36, 48, 43, 0.2);
+      transition: background-color 160ms ease, width 160ms ease;
+    }
+
+    .guide-dot.active {
+      width: 18px;
+      background: var(--ink);
+    }
+
+    .guide-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .model-meta {
+      margin: 4px 0 0 0;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      background: rgba(36, 48, 43, 0.045);
+      border-radius: 6px;
+      padding: 7px 9px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin-top: 14px;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      accent-color: var(--ink);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .check-row span small {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    @keyframes brickDrop {
+      0%, 15% { transform: translateY(-28px); opacity: 0.35; }
+      45%, 85% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-28px); opacity: 0.35; }
+    }
+
+    @keyframes hatFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes hatToRest {
+      0%, 20% { transform: translate(0, 0); }
+      55%, 85% { transform: translate(-74px, 34px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .anim-drop { animation: brickDrop 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+    .anim-float { animation: hatFloat 2.4s ease-in-out infinite; }
+    .anim-rest { animation: hatToRest 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+
     @media (max-width: 760px) {
       .turn-note { display: none; }
       .scores { gap: 8px; }
@@ -482,8 +653,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .quiet-btn, .seg-btn, .primary-btn, .drawer, .drawer-backdrop, .status-toast, .tally {
+      .quiet-btn, .seg-btn, .primary-btn, .drawer, .drawer-backdrop, .status-toast, .tally, .guide-backdrop, .guide-card {
         transition: none;
+      }
+      .anim-drop, .anim-float, .anim-rest {
+        animation: none;
       }
     }
   </style>
@@ -525,7 +699,8 @@
           </svg>
           <span id="soundLabel">Sound on</span>
         </button>
-        <button class="quiet-btn" id="drawerBtn" type="button">Match &amp; notes</button>
+        <button class="quiet-btn" id="guideBtn" type="button">How to play</button>
+        <button class="quiet-btn" id="drawerBtn" type="button">Settings</button>
       </div>
     </header>
 
@@ -551,56 +726,80 @@
     </nav>
 
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
-    <aside class="drawer" id="drawer" aria-label="Match settings and notes">
+    <aside class="drawer" id="drawer" aria-label="Game settings">
       <div class="drawer-head">
-        <h2>Match setup</h2>
+        <h2>Settings</h2>
         <button class="quiet-btn" id="closeDrawerBtn" type="button">Close</button>
       </div>
 
       <div class="field">
-        <label for="presetSelect">Board preset</label>
-        <select id="presetSelect">
-          <option value="default_15">Default pyramid (base 15, varied symmetric heights)</option>
-          <option value="original_15">Original PDF rules (base 15, 3 random heights)</option>
-          <option value="prototype_13">Lecture prototype (base 13, 3 random heights)</option>
-          <option value="proposed_17">Proposed pyramid (base 17, varied symmetric heights)</option>
-          <option value="proposed_17_center_race">Proposed pyramid (base 17, same-row center race)</option>
-          <option value="proposed_17_tiered">Proposed pyramid (base 17, tiered, no double-hat win)</option>
-          <option value="proposed_18">Wide pyramid (base 18, center race)</option>
-          <option value="proposed_20">Full pyramid (base 20, center race)</option>
+        <label for="gameModeSelect">Game mode</label>
+        <select id="gameModeSelect">
+          <option value="vs_ai">Play vs AI</option>
+          <option value="two_players">Two players (Human vs Human)</option>
+          <option value="ai_vs_ai">Watch AI vs AI</option>
         </select>
       </div>
 
-      <div class="field">
-        <label for="baseWidthRange">Pyramid base width: <strong id="baseWidthValue">15</strong></label>
-        <input id="baseWidthRange" type="range" min="7" max="22" step="1" value="15" />
-      </div>
-
-      <div class="field">
-        <label for="sideSelect">Game mode</label>
-        <select id="sideSelect">
-          <option value="orange">Play vs AI (you are Orange)</option>
-          <option value="pink">Play vs AI (you are Pink)</option>
-          <option value="both">Two players (Human vs Human)</option>
-          <option value="none">Watch AI vs AI</option>
+      <div class="field" id="colorField">
+        <label for="colorSelect">Your color</label>
+        <select id="colorSelect">
+          <option value="orange">Orange</option>
+          <option value="pink">Pink</option>
         </select>
       </div>
 
-      <div class="field">
-        <label for="aiSelect">Opponent</label>
+      <div class="field" id="aiField">
+        <label for="aiSelect">AI model</label>
         <select id="aiSelect">
-          <option value="ab_ridge">Alpha-Beta with Ridge ML eval</option>
-          <option value="ab_linear">Alpha-Beta with Linear ML eval</option>
-          <option value="ab_mlp">Alpha-Beta with MLP eval</option>
-          <option value="ab_heuristic">Alpha-Beta with heuristic eval</option>
+          <option value="ab_ridge">Alpha-Beta · Ridge ML</option>
+          <option value="ab_linear">Alpha-Beta · Linear ML</option>
+          <option value="ab_mlp">Alpha-Beta · MLP (32,16)</option>
+          <option value="ab_heuristic">Alpha-Beta · Heuristic</option>
           <option value="greedy">Greedy builder</option>
           <option value="random">Random moves</option>
         </select>
+        <p class="model-meta" id="modelMeta"></p>
       </div>
 
-      <div class="field">
+      <div class="field" id="depthField">
         <label for="depthRange">Search depth: <strong id="depthValue">2</strong></label>
         <input id="depthRange" type="range" min="1" max="3" step="1" value="2" />
+      </div>
+
+      <div class="drawer-section">
+        <h3>Board &amp; rules</h3>
+
+        <div class="field" style="margin-top:8px;">
+          <label for="baseWidthRange">Base width: <strong id="baseWidthValue">15</strong></label>
+          <input id="baseWidthRange" type="range" min="7" max="22" step="1" value="15" />
+        </div>
+
+        <div class="field">
+          <label for="hatSetupSelect">Hat placement</label>
+          <select id="hatSetupSelect">
+            <option value="random">All 3 random (PDF default)</option>
+            <option value="symmetric_tiered">Two on same row (symmetric)</option>
+            <option value="symmetric_center_race">All 3 on same row (symmetric)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="firstPlayerSelect">First player</label>
+          <select id="firstPlayerSelect">
+            <option value="random">Random coin flip</option>
+            <option value="orange">Orange</option>
+            <option value="pink">Pink</option>
+          </select>
+        </div>
+
+        <label class="check-row" for="doubleWinToggle">
+          <input id="doubleWinToggle" type="checkbox" />
+          <span>
+            Double free-hat win
+            <small>Off matches PDF §5.3 (capture inside hat only). When on, capturing an inside hat and same-row margin hat together wins instantly.</small>
+          </span>
+        </label>
       </div>
 
       <div class="field">
@@ -621,14 +820,32 @@
         <h3>Move ledger</h3>
         <ul class="log-list" id="moveLog"></ul>
       </div>
-
-      <div class="drawer-section">
-        <h3>Quick rules</h3>
-        <p style="margin:0; font-size:0.84rem; line-height:1.5; color:var(--ink-muted);">
-          Build bricks half-on-half upward. Own all three paper hats to win right away, or hold the sole color on the highest row when no brick fits. A hat on the wall blocks its two side neighbors and cannot support bricks above it. A dashed gold row line marks a live double-free-hat threat: landing directly on the inside hat captures both at once.
-        </p>
-      </div>
     </aside>
+
+    <!-- First-time animated schematic guide modal -->
+    <div class="guide-backdrop" id="guideBackdrop" role="dialog" aria-modal="true" aria-labelledby="guideHeading">
+      <div class="guide-card">
+        <div class="guide-head">
+          <h2 id="guideHeading">How to play Metrason</h2>
+          <button class="quiet-btn" id="guideCloseBtn" type="button">Skip</button>
+        </div>
+
+        <div class="guide-visual" id="guideVisual"></div>
+
+        <div class="guide-step">
+          <h3 id="guideStepTitle"></h3>
+          <p id="guideStepBody"></p>
+        </div>
+
+        <div class="guide-foot">
+          <div class="guide-dots" id="guideDots"></div>
+          <div class="guide-btns">
+            <button class="quiet-btn" id="guideBackBtn" type="button">Back</button>
+            <button class="primary-btn" id="guideNextBtn" type="button">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -657,10 +874,17 @@
       const soundBtn = document.getElementById("soundBtn");
       const drawer = document.getElementById("drawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
-      const presetSelect = document.getElementById("presetSelect");
+      const gameModeSelect = document.getElementById("gameModeSelect");
+      const colorField = document.getElementById("colorField");
+      const colorSelect = document.getElementById("colorSelect");
+      const aiField = document.getElementById("aiField");
+      const depthField = document.getElementById("depthField");
+      const modelMeta = document.getElementById("modelMeta");
       const baseWidthRange = document.getElementById("baseWidthRange");
       const baseWidthValue = document.getElementById("baseWidthValue");
-      const sideSelect = document.getElementById("sideSelect");
+      const hatSetupSelect = document.getElementById("hatSetupSelect");
+      const firstPlayerSelect = document.getElementById("firstPlayerSelect");
+      const doubleWinToggle = document.getElementById("doubleWinToggle");
       const aiSelect = document.getElementById("aiSelect");
       const depthRange = document.getElementById("depthRange");
       const depthValue = document.getElementById("depthValue");
@@ -1701,11 +1925,14 @@
         particles.length = 0;
         try {
           session = await postJson("/api/new", {
-            preset: presetSelect.value,
-            base_width: Number(baseWidthRange.value),
-            human_side: sideSelect.value,
+            game_mode: gameModeSelect.value,
+            human_color: colorSelect.value,
             ai_type: aiSelect.value,
             depth: Number(depthRange.value),
+            base_width: Number(baseWidthRange.value),
+            hat_setup: hatSetupSelect.value,
+            first_player: firstPlayerSelect.value,
+            allow_double_free_hat_win: doubleWinToggle.checked,
             seed: Math.floor(Math.random() * 100000),
           });
           actionMode = "place_brick";
@@ -1788,21 +2015,144 @@
       document.getElementById("drawerBtn").addEventListener("click", openDrawer);
       document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
       drawerBackdrop.addEventListener("click", closeDrawer);
-      sideSelect.addEventListener("change", () => {
-        const isTwoPlayer = sideSelect.value === "both";
-        aiSelect.disabled = isTwoPlayer;
-        depthRange.disabled = isTwoPlayer;
-      });
+      const MODEL_NOTES = {
+        ab_ridge: "AIMA Alpha-Beta search with L2-regularized Ridge regression (α=1000) trained on 45,650 self-play states. Pure JSON eval (AUC 0.770, 16-0 vs Greedy).",
+        ab_linear: "AIMA Alpha-Beta search with OLS Linear Regression (20 antisymmetric features). Pure JSON eval (AUC 0.769, 16-0 vs Greedy).",
+        ab_mlp: "AIMA Alpha-Beta search with a 2-layer tanh MLP (32, 16) trained on self-play outcomes (Sign Acc 67.8%, 16-0 vs Greedy).",
+        ab_heuristic: "AIMA Alpha-Beta search with a hand-crafted domain heuristic balancing height, hats, center control, and blocking.",
+        greedy: "Single-ply rule-based agent: prioritizes immediate wins, hat captures, higher rows, and central positions.",
+        random: "Uniformly samples a legal action each turn. Great for relaxed play or testing rules.",
+      };
+
+      function syncSettingsVisibility() {
+        const mode = gameModeSelect.value;
+        const isTwoP = mode === "two_players";
+        const isAB = aiSelect.value.startsWith("ab_");
+        colorField.classList.toggle("hidden", mode !== "vs_ai");
+        aiField.classList.toggle("hidden", isTwoP);
+        depthField.classList.toggle("hidden", isTwoP || !isAB);
+        modelMeta.textContent = MODEL_NOTES[aiSelect.value] || "";
+      }
+
+      gameModeSelect.addEventListener("change", syncSettingsVisibility);
+      aiSelect.addEventListener("change", syncSettingsVisibility);
       depthRange.addEventListener("input", () => { depthValue.textContent = depthRange.value; });
       baseWidthRange.addEventListener("input", () => { baseWidthValue.textContent = baseWidthRange.value; });
-      presetSelect.addEventListener("change", () => {
-        const opt = presetSelect.selectedOptions[0];
-        const w = opt && opt.dataset.width ? Number(opt.dataset.width) : null;
-        if (w) {
-          baseWidthRange.value = String(w);
-          baseWidthValue.textContent = String(w);
-        }
+
+      // Interactive 4-step schematic guide (shown on first visit + via "How to play")
+      const GUIDE_STEPS = [
+        {
+          title: "1. Build half-on-half upward",
+          body: "Place a brick on the ground row or centered directly across two occupied bricks below it. The higher your sole row at the end, the better.",
+          svg: `<svg width="260" height="128" viewBox="0 0 260 128" aria-hidden="true">
+            <rect x="44" y="84" width="54" height="24" rx="4" fill="#d9652f" stroke="#7d3212" stroke-width="1.5"/>
+            <rect x="104" y="84" width="54" height="24" rx="4" fill="#c24d78" stroke="#6c233f" stroke-width="1.5"/>
+            <rect x="164" y="84" width="54" height="24" rx="4" fill="#d9652f" stroke="#7d3212" stroke-width="1.5"/>
+            <g class="anim-drop">
+              <rect x="74" y="56" width="54" height="24" rx="4" fill="#ee8a52" stroke="#7d3212" stroke-width="1.5"/>
+              <path d="M101 38 L101 50 M95 45 L101 51 L107 45" fill="none" stroke="#24302b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <rect x="134" y="56" width="54" height="24" rx="4" fill="rgba(255,252,244,0.5)" stroke="#24302b" stroke-dasharray="4 3" stroke-width="1.2"/>
+          </svg>`,
+        },
+        {
+          title: "2. Capture the three paper hats",
+          body: "A free hat inside the pyramid is taken when you place a brick on that exact spot. A side-margin hat is taken as soon as anyone builds on that same row. Own all 3 hats to win instantly.",
+          svg: `<svg width="260" height="128" viewBox="0 0 260 128" aria-hidden="true">
+            <line x1="22" y1="62" x2="238" y2="62" stroke="rgba(201,146,36,0.55)" stroke-dasharray="5 4" stroke-width="1.5"/>
+            <rect x="76" y="78" width="52" height="22" rx="4" fill="#d9652f" stroke="#7d3212" stroke-width="1.5"/>
+            <rect x="132" y="78" width="52" height="22" rx="4" fill="#c24d78" stroke="#6c233f" stroke-width="1.5"/>
+            <g class="anim-float">
+              <polygon points="106,56 130,36 154,56" fill="#faf8f1" stroke="#4b555a" stroke-width="1.6"/>
+              <polygon points="94,56 166,56 162,66 98,66" fill="#e6e4dc" stroke="#4b555a" stroke-width="1.5"/>
+              <line x1="130" y1="36" x2="130" y2="66" stroke="#4b555a" stroke-width="1.4"/>
+            </g>
+            <g class="anim-float">
+              <polygon points="210,56 226,43 242,56" fill="#faf8f1" stroke="#4b555a" stroke-width="1.4"/>
+              <polygon points="202,56 250,56 247,63 205,63" fill="#e6e4dc" stroke="#4b555a" stroke-width="1.3"/>
+            </g>
+            <text x="130" y="118" text-anchor="middle" font-size="11" fill="#f7f3ea" font-weight="600">Inside hit or same-row margin grab</text>
+          </svg>`,
+        },
+        {
+          title: "3. Block, rest & redeploy",
+          body: "A hat sitting on the wall blocks both side neighbors and cannot support bricks above it. Spend a turn to pick up your own hat to the rest shelf — later you can drop it with a new brick.",
+          svg: `<svg width="260" height="128" viewBox="0 0 260 128" aria-hidden="true">
+            <rect x="28" y="96" width="58" height="7" rx="3" fill="#dfd5c3" stroke="#7d3212" stroke-width="1"/>
+            <text x="57" y="117" text-anchor="middle" font-size="10.5" fill="#f7f3ea" font-weight="600">Rest shelf</text>
+            <rect x="118" y="64" width="52" height="22" rx="4" fill="#d9652f" stroke="#7d3212" stroke-width="1.5"/>
+            <line x1="92" y1="68" x2="112" y2="82" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round"/>
+            <line x1="112" y1="68" x2="92" y2="82" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round"/>
+            <line x1="176" y1="68" x2="196" y2="82" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round"/>
+            <line x1="196" y1="68" x2="176" y2="82" stroke="#9b2c2c" stroke-width="2" stroke-linecap="round"/>
+            <g class="anim-rest">
+              <polygon points="122,58 144,40 166,58" fill="#f4975f" stroke="#5e2208" stroke-width="1.4"/>
+              <polygon points="113,58 175,58 171,65 117,65" fill="#d9652f" stroke="#5e2208" stroke-width="1.3"/>
+            </g>
+          </svg>`,
+        },
+        {
+          title: "4. Endings & Settings",
+          body: "When no brick fits, the sole color on the highest row wins (or draw if shared). If you are trailing and still have a hat on the wall, pick it up to reopen or press Pass. Customize width (7-22), hat layout, 2-player mode, and AI model in Settings.",
+          svg: `<svg width="260" height="128" viewBox="0 0 260 128" aria-hidden="true">
+            <rect x="66" y="84" width="42" height="18" rx="3" fill="#d9652f" stroke="#7d3212" stroke-width="1.3"/>
+            <rect x="110" y="84" width="42" height="18" rx="3" fill="#c24d78" stroke="#6c233f" stroke-width="1.3"/>
+            <rect x="154" y="84" width="42" height="18" rx="3" fill="#d9652f" stroke="#7d3212" stroke-width="1.3"/>
+            <rect x="88" y="64" width="42" height="18" rx="3" fill="#c24d78" stroke="#6c233f" stroke-width="1.3"/>
+            <rect x="132" y="64" width="42" height="18" rx="3" fill="#d9652f" stroke="#7d3212" stroke-width="1.3"/>
+            <rect x="110" y="44" width="42" height="18" rx="3" fill="#ee8a52" stroke="#7d3212" stroke-width="1.6"/>
+            <polygon points="116,38 131,24 146,38" fill="#e8b44a" stroke="#7d5608" stroke-width="1.4"/>
+            <text x="131" y="118" text-anchor="middle" font-size="11" fill="#f7f3ea" font-weight="600">Highest sole row or 3 hats wins</text>
+          </svg>`,
+        },
+      ];
+
+      let guideIndex = 0;
+      const guideBackdrop = document.getElementById("guideBackdrop");
+      const guideVisual = document.getElementById("guideVisual");
+      const guideStepTitle = document.getElementById("guideStepTitle");
+      const guideStepBody = document.getElementById("guideStepBody");
+      const guideDots = document.getElementById("guideDots");
+      const guideBackBtn = document.getElementById("guideBackBtn");
+      const guideNextBtn = document.getElementById("guideNextBtn");
+
+      function renderGuideStep() {
+        const step = GUIDE_STEPS[guideIndex];
+        guideVisual.innerHTML = step.svg;
+        guideStepTitle.textContent = step.title;
+        guideStepBody.textContent = step.body;
+        guideBackBtn.style.visibility = guideIndex === 0 ? "hidden" : "visible";
+        guideNextBtn.textContent = guideIndex === GUIDE_STEPS.length - 1 ? "Start playing" : "Next";
+        guideDots.innerHTML = "";
+        GUIDE_STEPS.forEach((_, idx) => {
+          const d = document.createElement("span");
+          d.className = idx === guideIndex ? "guide-dot active" : "guide-dot";
+          guideDots.appendChild(d);
+        });
+      }
+
+      function openGuide(reset = true) {
+        if (reset) guideIndex = 0;
+        renderGuideStep();
+        guideBackdrop.classList.add("open");
+      }
+
+      function closeGuide() {
+        guideBackdrop.classList.remove("open");
+        try { localStorage.setItem("metrason_seen_guide_v1", "1"); } catch (_) {}
+      }
+
+      document.getElementById("guideBtn").addEventListener("click", () => openGuide(true));
+      document.getElementById("guideCloseBtn").addEventListener("click", closeGuide);
+      guideBackdrop.addEventListener("click", (e) => { if (e.target === guideBackdrop) closeGuide(); });
+      guideBackBtn.addEventListener("click", () => {
+        if (guideIndex > 0) { guideIndex--; renderGuideStep(); }
       });
+      guideNextBtn.addEventListener("click", () => {
+        if (guideIndex < GUIDE_STEPS.length - 1) { guideIndex++; renderGuideStep(); }
+        else closeGuide();
+      });
+
       const soundIconOn = document.getElementById("soundIconOn");
       const soundIconOff = document.getElementById("soundIconOff");
       const soundLabel = document.getElementById("soundLabel");
@@ -1820,47 +2170,13 @@
         soundLabel.textContent = soundEnabled ? "Sound on" : "Sound off";
       });
 
-      async function syncPresets() {
-        try {
-          const res = await fetch("/api/presets");
-          if (!res.ok) return;
-          const data = await res.json();
-          if (!Array.isArray(data.presets) || !data.presets.length) return;
-          const current = presetSelect.value;
-          const labels = {
-            default_15: "Default pyramid (base 15, varied symmetric heights)",
-            original_15: "Original PDF rules (base 15, 3 random heights)",
-            prototype_13: "Lecture prototype (base 13, 3 random heights)",
-            proposed_17: "Proposed pyramid (base 17, varied symmetric heights)",
-            proposed_17_center_race: "Proposed pyramid (base 17, same-row center race)",
-            proposed_17_tiered: "Proposed pyramid (base 17, tiered, no double-hat win)",
-            proposed_18: "Wide pyramid (base 18, center race)",
-            proposed_19: "Wide pyramid (base 19, center race)",
-            proposed_20: "Full pyramid (base 20, center race)",
-          };
-          presetSelect.innerHTML = "";
-          data.presets.forEach((p) => {
-            if (String(p.name).startsWith("tiny_")) return;
-            const opt = document.createElement("option");
-            opt.value = p.name;
-            opt.dataset.width = String(p.width);
-            opt.textContent = labels[p.name] || `${p.name} (base ${p.width})`;
-            presetSelect.appendChild(opt);
-          });
-          if ([...presetSelect.options].some((o) => o.value === current)) presetSelect.value = current;
-          const activeOpt = presetSelect.selectedOptions[0];
-          if (activeOpt && activeOpt.dataset.width) {
-            baseWidthRange.value = activeOpt.dataset.width;
-            baseWidthValue.textContent = activeOpt.dataset.width;
-          }
-        } catch (_) {
-          // Keep built-in fallback options if fetch fails
-        }
-      }
-
+      syncSettingsVisibility();
       resizeCanvas();
       requestAnimationFrame(render);
-      syncPresets().finally(startNewGame);
+      startNewGame();
+      let seenGuide = false;
+      try { seenGuide = localStorage.getItem("metrason_seen_guide_v1") === "1"; } catch (_) {}
+      if (!seenGuide) openGuide(true);
     })();
   </script>
 </body>

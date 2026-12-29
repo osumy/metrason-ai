@@ -20,6 +20,7 @@ from metrason.agents import (
 )
 from metrason.games.metrason import (
     CONFIG_PRESETS,
+    GameConfig,
     MetrasonGame,
     action_from_dict,
     action_to_dict,
@@ -84,22 +85,47 @@ def _player_str(p: Any) -> str:
     return s
 
 
+def _parse_first_player(raw: Any) -> int | None:
+    if raw is None:
+        return None
+    s = str(raw).strip().lower()
+    if s in ("", "random", "none", "auto"):
+        return None
+    if s in ("orange", "0"):
+        return 0
+    if s in ("pink", "1"):
+        return 1
+    return None
+
+
 class _SessionState:
     """Thread-safe container for the active interactive web game session."""
 
     def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.preset: str = "default_15" if "default_15" in CONFIG_PRESETS else next(iter(CONFIG_PRESETS.keys()))
-        self.base_width: int = int(CONFIG_PRESETS[self.preset].base_width)
-        self.game: MetrasonGame = MetrasonGame(CONFIG_PRESETS[self.preset])
-        self.state: Any = self.game.initial_state()
-        self.human_side: str = "orange"  # "orange", "pink", or "none" (AI vs AI)
+        self.base_width: int = 15
+        self.hat_setup: str = "random"  # Exact PDF default: 3 independent random heights
+        self.allow_double_free_hat_win: bool = False  # Exact PDF §5.3 default
+        self.first_player_opt: str = "random"  # "random", "orange", "pink"
+        self.game_mode: str = "vs_ai"  # "vs_ai", "two_players", "ai_vs_ai"
+        self.human_color: str = "orange"  # "orange" or "pink" (used when game_mode == "vs_ai")
+        self.human_side: str = "orange"  # Derived: "orange", "pink", "both", "none"
         self.ai_type: str = "ab_ridge"
         self.depth: int = 2
         self.seed: int = 42
         self.ply: int = 0
         self.move_log: List[Dict[str, Any]] = []
         self.last_ai_stats: Optional[Dict[str, Any]] = None
+        cfg = GameConfig(
+            name="pdf_default",
+            base_width=self.base_width,
+            num_hats=3,
+            hat_setup=self.hat_setup,
+            allow_double_free_hat_win=self.allow_double_free_hat_win,
+            first_player=None,
+        )
+        self.game: MetrasonGame = MetrasonGame(cfg)
+        self.state: Any = self.game.initial_state(seed=self.seed)
         self.ai_orange = _build_ai_agent(self.ai_type, self.depth, self.seed)
         self.ai_pink = _build_ai_agent(self.ai_type, self.depth, self.seed + 17)
 
@@ -131,8 +157,12 @@ class _SessionState:
             reason = str(getattr(self.state, "termination_reason", "")) or None
 
         return {
-            "preset": self.preset,
             "base_width": self.base_width,
+            "hat_setup": self.hat_setup,
+            "allow_double_free_hat_win": self.allow_double_free_hat_win,
+            "first_player": self.first_player_opt,
+            "game_mode": self.game_mode,
+            "human_color": self.human_color,
             "human_side": self.human_side,
             "ai_type": self.ai_type,
             "depth": self.depth,
@@ -149,24 +179,77 @@ class _SessionState:
 
     def start_new(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         with self.lock:
-            preset = str(payload.get("preset", self.preset))
-            if preset not in CONFIG_PRESETS:
-                preset = self.preset
-            self.preset = preset
-            self.human_side = str(payload.get("human_side", "orange")).lower()
-            self.ai_type = str(payload.get("ai_type", "ab_ridge")).lower()
-            self.depth = max(1, min(int(payload.get("depth", 2)), 4))
-            self.seed = int(payload.get("seed", 42))
+            # Resolve game_mode + human_color (also accepts legacy human_side for backwards compatibility)
+            if "game_mode" in payload:
+                gm = str(payload.get("game_mode", "vs_ai")).lower()
+                if gm not in ("vs_ai", "two_players", "ai_vs_ai"):
+                    gm = "vs_ai"
+                self.game_mode = gm
+                hc = str(payload.get("human_color", self.human_color)).lower()
+                self.human_color = hc if hc in ("orange", "pink") else "orange"
+                if self.game_mode == "two_players":
+                    self.human_side = "both"
+                elif self.game_mode == "ai_vs_ai":
+                    self.human_side = "none"
+                else:
+                    self.human_side = self.human_color
+            elif "human_side" in payload:
+                hs = str(payload.get("human_side", "orange")).lower()
+                self.human_side = hs
+                if hs == "both":
+                    self.game_mode = "two_players"
+                elif hs == "none":
+                    self.game_mode = "ai_vs_ai"
+                else:
+                    self.game_mode = "vs_ai"
+                    self.human_color = hs if hs in ("orange", "pink") else "orange"
 
-            base_cfg = CONFIG_PRESETS[self.preset]
+            # Optional legacy preset fallback if explicitly passed
+            base_cfg: GameConfig | None = None
+            preset_name = payload.get("preset")
+            if preset_name and str(preset_name) in CONFIG_PRESETS:
+                base_cfg = CONFIG_PRESETS[str(preset_name)]
+
             raw_bw = payload.get("base_width")
             if raw_bw is not None:
-                bw = max(7, min(int(raw_bw), 22))
-                cfg = dataclasses.replace(base_cfg, base_width=bw, target_row=None)
-            else:
-                cfg = base_cfg
-            self.base_width = int(cfg.base_width)
+                self.base_width = max(7, min(int(raw_bw), 22))
+            elif base_cfg is not None:
+                self.base_width = int(base_cfg.base_width)
 
+            raw_hs = payload.get("hat_setup")
+            if raw_hs is not None:
+                hs_val = str(raw_hs).lower()
+                if hs_val in ("random", "symmetric_tiered", "symmetric_center_race"):
+                    self.hat_setup = hs_val
+            elif base_cfg is not None:
+                self.hat_setup = str(base_cfg.hat_setup)
+
+            if "allow_double_free_hat_win" in payload:
+                self.allow_double_free_hat_win = bool(payload["allow_double_free_hat_win"])
+            elif base_cfg is not None:
+                self.allow_double_free_hat_win = bool(base_cfg.allow_double_free_hat_win)
+
+            if "first_player" in payload:
+                fp_parsed = _parse_first_player(payload.get("first_player"))
+            elif base_cfg is not None:
+                fp_parsed = base_cfg.first_player
+            else:
+                fp_parsed = _parse_first_player(self.first_player_opt)
+            self.first_player_opt = "random" if fp_parsed is None else ("orange" if fp_parsed == 0 else "pink")
+
+            self.ai_type = str(payload.get("ai_type", self.ai_type)).lower()
+            self.depth = max(1, min(int(payload.get("depth", self.depth)), 4))
+            self.seed = int(payload.get("seed", 42))
+
+            cfg = GameConfig(
+                name="custom",
+                base_width=self.base_width,
+                num_hats=3,
+                hat_setup=self.hat_setup,
+                allow_double_free_hat_win=self.allow_double_free_hat_win,
+                first_player=fp_parsed,
+                target_row=None,
+            )
             self.game = MetrasonGame(cfg)
             self.state = self.game.initial_state(seed=self.seed)
             self.ply = 0

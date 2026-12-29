@@ -42,10 +42,12 @@ Because consecutive states from the same game share strongly correlated boards a
 All 20 features (`metrason/games/metrason/features.py`) are normalized, divide-by-zero-safe, and **antisymmetric** with respect to the perspective player `p` (verified automatically in the Rules & Algorithm audit).
 
 We use these **exact same 20 features** in two distinct evaluation functions:
-1. **Hand-crafted Heuristic Baseline (`heuristic_eval` in `metrason/agents/heuristic_eval.py`)**: weights chosen manually from domain intuition (no regression) as an interpretable baseline:
-   $$h(s, p) = 0.99 \cdot \tanh\!\left(0.75 \sum_{i=1}^{20} w_i \cdot \phi_i(s, p)\right)$$
-   Terminal states bypass the formula and return exact `game.utility(state, player)` (`+1.0`, `0.0`, or `-1.0`).
+1. **Hand-crafted Heuristic Baseline (`heuristic_eval` in `metrason/agents/heuristic_eval.py`)**: weights chosen manually from domain intuition (no regression) as an interpretable baseline. Terminal states bypass the formula and return exact `game.utility(state, player)` (`+1.0`, `0.0`, or `-1.0`).
 2. **Learned Regression Models (`metrason/ml/train_eval.py`)**: `OLS Linear`, `Ridge (α = 1000.0)`, and `MLP (32, 16, tanh)` trained on 45,650 standardized self-play samples to predict the terminal outcome `y ∈ {-1, 0, +1}`.
+
+Hand-crafted formula for non-terminal states:
+
+$$h(s, p) = 0.99 \cdot \tanh\left(0.75 \sum_{i=1}^{20} w_i \cdot \phi_i(s, p)\right)$$
 
 ### Complete Feature & Weight Table (Hand-Crafted vs. Learned Regression)
 

@@ -142,7 +142,7 @@ Every non-terminal game tree path in Metrason is **strictly finite and acyclic**
 
 **Proof:** Consider the lexicographic potential pair for any state `s`:
 
-$$\Phi(s) = \big(T(W) - \text{total\_bricks}(s),\; \text{wall\_hats}(s)\big)$$
+$$\Phi(s) = \big(T(W) - \text{total bricks}(s),\; \text{wall hats}(s)\big)$$
 
 Every legal action strictly decreases `Φ(s)` (or terminates the game immediately):
 - **`PLACE_BRICK`**: increases `total_bricks` by `+1`, so the first component strictly decreases by `1`.

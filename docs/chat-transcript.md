@@ -3,7 +3,7 @@
 Faithful export of the prompts and assistant responses used to design, implement,
 verify, critique, and package the `metrason-ai` project.
 
-> Exported turns: **57**
+> Exported turns: **60**
 
 ---
 
@@ -817,5 +817,31 @@ python -m scripts.demo --mode web --port 8000
 ## Turn 57 — Assistant (Aria)
 
 Regenerating `assets/demo.gif` on the latest `W=15` default rules with the rest-hat pedestals (`Orange rest` / `Pink rest`) and folded-newspaper mason's caps. I'll verify the frames and push to GitHub as soon as it finishes.
+
+---
+
+## Turn 58 — Assistant (Aria)
+
+گیف دمو با جدیدترین نسخه پروژه بازسازی و روی گیت‌هاب پوش شد (`bf269ef`):
+
+- **مشخصات گیف جدید ([demo.gif](file:///C:/Users/amira/Desktop/ai/vibe%20code/4/metrason-ai/assets/demo.gif)):**
+  - بازی کامل و جذاب **۱۲۴ حرکتی** روی **قاعده ۱۵** با **۳ کلاه تصادفی با ارتفاع‌های متفاوت** (`Alpha-Beta · Ridge ML` در برابر `Greedy`)
+  - نمایش واقعی **کلاه‌های کاغذی تاشده**، **مسدودسازی کناری با ۲ کلاه نارنجی**، انتقال کلاه صورتی به **`Pink rest (1)`** روی سکوی چمن، و بنر هماهنگ با تم بازی: **`ORANGE WINS! (Highest Row)`**
+  - حجم: `558.4 KB` | ابعاد: `900×540` | `90` فریم روان
+- **`docs/chat-transcript.md`** هم با ۵۷ نوبت واقعی به‌روز و روی https://github.com/osumy/metrason-ai پوش شد.
+
+خیلی ممنون، همکاری باهات عالی بود — خسته نباشی و موفق باشی!
+
+---
+
+## Turn 59 — User
+
+آقا این چه گیفیه میشه از صفحه فیلم بگیریم؟ و اینجوری با فرانت واقعی حین بازی کردن (از وسطای بازی) گیف بسازیم؟
+
+---
+
+## Turn 60 — Assistant (Aria)
+
+Recording live midgame frames directly from the actual sunlit HTML5 Canvas web UI via headless Chrome so I can build a real-gameplay `assets/demo.gif`. I'll inspect the frames and stitch the GIF as soon as recording completes.
 
 ---
